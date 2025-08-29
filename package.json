@@ -1,0 +1,7 @@
+"homepage": "https://RavinduRathnayaka.github.io/portfolio",
+"scripts": {
+  "start": "react-scripts start",
+  "build": "react-scripts build",
+  "predeploy": "npm run build",
+  "deploy": "gh-pages -d build"
+}

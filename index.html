@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ravindu Mahel Rathnayaka | Cyber Security Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* slate-900 */
+            color: #cbd5e1; /* slate-300 */
+        }
+        .animated-section {
+            transition: opacity 1s ease-in, transform 1s ease-in;
+            opacity: 0;
+            transform: translateY(2rem);
+        }
+        .animated-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            max-width: 500px; 
+            margin: auto; 
+            height: 300px; 
+            max-height: 350px; 
+        }
+        @media (min-width: 768px) { 
+            .chart-container { 
+                height: 350px; 
+            } 
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-slate-900/70 backdrop-blur-md sticky top-0 z-50 border-b border-slate-800">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-white tracking-wider">Ravindu Mahel Rathnayaka</div>
+            <div class="hidden md:flex space-x-8" id="nav-links">
+                <a href="#expertise" class="text-slate-400 hover:text-emerald-400 transition-colors duration-300">Expertise</a>
+                <a href="#case-studies" class="text-slate-400 hover:text-emerald-400 transition-colors duration-300">Case Studies</a>
+                <a href="#interactive-demos" class="text-slate-400 hover:text-emerald-400 transition-colors duration-300">Interactive Demos</a>
+                <a href="#insights" class="text-slate-400 hover:text-emerald-400 transition-colors duration-300">Insights</a>
+                <a href="#achievements" class="text-slate-400 hover:text-emerald-400 transition-colors duration-300">Achievements</a>
+                <a href="#projects" class="text-slate-400 hover:text-emerald-400 transition-colors duration-300">Projects</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6">
+        <section id="hero" class="text-center py-24 md:py-32">
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-4 leading-tight">Cyber Security Engineer & <br /> Penetration Tester</h1>
+            <p class="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto">
+                A results-oriented Cyber Security Professional with extensive hands-on experience in penetration testing, vulnerability assessments, and threat detection.
+            </p>
+        </section>
+
+        <section id="expertise" class="animated-section">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-emerald-400 tracking-wide">Areas of Expertise</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Expertise cards will be injected here by JavaScript -->
+            </div>
+        </section>
+
+        <div id="case-studies">
+            <section id="case-study-fintech" class="animated-section">
+                 <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-emerald-400 tracking-wide">Case Study: FinTech VA</h2>
+                 <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-6 md:p-8 grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4 text-white">Web Application Vulnerability Assessment</h3>
+                        <p class="text-slate-400 mb-4">Conducted a thorough vulnerability assessment to identify and remediate security flaws in a mission-critical financial application.</p>
+                        <h4 class="font-semibold text-lg mb-2 text-emerald-400">Key Findings:</h4>
+                        <ul class="list-disc list-inside text-slate-400 space-y-1 pl-2">
+                            <li>Identified multiple endpoints vulnerable to Cross-Site Request Forgery (CSRF).</li>
+                            <li>Discovered missing critical security headers, increasing exposure to clickjacking.</li>
+                            <li>Found outdated jQuery libraries with publicly known vulnerabilities.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-lg mb-4 text-center text-white">Vulnerability Severity Breakdown</h4>
+                        <div class="chart-container bg-slate-900/30 p-4 rounded-lg border border-slate-700">
+                            <canvas id="fintechChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Other case studies will be injected here -->
+        </div>
+
+        <section id="interactive-demos" class="animated-section">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-emerald-400 tracking-wide">Interactive Security Demos</h2>
+            <div id="sql-learning-module">
+                <!-- SQL Learning Module will be injected here -->
+            </div>
+        </section>
+
+        <section id="insights" class="animated-section">
+             <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-emerald-400 tracking-wide">Industry Insights</h2>
+             <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-8 flex flex-col md:flex-row items-center gap-8">
+                <div class="md:w-1/2">
+                    <h3 class="text-2xl font-bold mb-4 text-white">Contextualizing the Threat</h3>
+                    <p class="text-slate-400">Understanding the broader threat landscape is crucial. Based on the Verizon 2021 DBIR, most breaches are driven by a few key patterns. My expertise directly addresses these top threats, focusing on mitigating social engineering, securing web applications, and preventing system intrusions.</p>
+                </div>
+                <div class="md:w-1/2 w-full">
+                    <h4 class="font-semibold text-lg mb-4 text-center text-white">Top Breach Patterns (Verizon DBIR 2021)</h4>
+                    <div class="chart-container bg-slate-900/30 p-4 rounded-lg border border-slate-700">
+                        <canvas id="dbirChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="achievements" class="animated-section">
+             <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-emerald-400 tracking-wide">Achievements</h2>
+             <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-8 text-center">
+                <h3 class="text-2xl font-bold mb-2 text-white">Hack The Box</h3>
+                <p class="text-emerald-400 font-semibold text-lg mb-6">#1 Player in Sri Lanka User Rankings</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-slate-700">
+                    <div class="text-center pt-4 sm:pt-0 flex flex-col items-center">
+                        <p class="animated-counter text-4xl font-bold text-white" data-target="1">0</p>
+                        <p class="text-slate-500">Rank in Sri Lanka</p>
+                    </div>
+                    <div class="text-center pt-4 sm:pt-0 flex flex-col items-center">
+                        <p class="animated-counter text-4xl font-bold text-white" data-target="172">0</p>
+                        <p class="text-slate-500">Global Ranking</p>
+                    </div>
+                    <div class="text-center pt-4 sm:pt-0 flex flex-col items-center">
+                        <p class="animated-counter text-4xl font-bold text-white" data-target="366">0</p>
+                        <p class="text-slate-500">Team Ranking</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ctf-write-ups" class="animated-section">
+             <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-emerald-400 tracking-wide">CTF Write-ups</h2>
+             <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-8">
+                <h3 class="text-2xl font-bold mb-2 text-white">HTB Machine: Haze</h3>
+                <p class="text-slate-400 mb-4">A complex Windows machine requiring a multi-step exploitation chain, from initial access via a web vulnerability to full system compromise through Active Directory abuse.</p>
+                <ol class="relative border-l border-slate-700 ml-4">                  
+                    <li class="mb-6 ml-6">            
+                        <span class="absolute flex items-center justify-center w-6 h-6 bg-slate-700 rounded-full -left-3 ring-8 ring-slate-900">1</span>
+                        <h4 class="font-semibold text-emerald-400">Initial Access</h4>
+                        <p class="text-sm text-slate-500">CVE-2024-36991 in Splunk</p>
+                        <p class="mt-1 text-slate-400">Exploited a Path Traversal vulnerability to read configuration files and extract an encrypted LDAP password.</p>
+                    </li>
+                    <li class="mb-6 ml-6">
+                        <span class="absolute flex items-center justify-center w-6 h-6 bg-slate-700 rounded-full -left-3 ring-8 ring-slate-900">2</span>
+                        <h4 class="font-semibold text-emerald-400">Lateral Movement</h4>
+                        <p class="text-sm text-slate-500">WinRM & GMSA Abuse</p>
+                        <p class="mt-1 text-slate-400">Decrypted credentials to gain WinRM access, then abused Group Managed Service Account permissions to gain control of another user.</p>
+                    </li>
+                    <li class="ml-6">
+                        <span class="absolute flex items-center justify-center w-6 h-6 bg-slate-700 rounded-full -left-3 ring-8 ring-slate-900">3</span>
+                        <h4 class="font-semibold text-emerald-400">Privilege Escalation</h4>
+                        <p class="text-sm text-slate-500">Splunk App Upload & PrintSpooler</p>
+                        <p class="mt-1 text-slate-400">Leveraged a malicious Splunk app upload for a reverse shell, then exploited the PrintSpooler service to achieve SYSTEM privileges.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="projects" class="animated-section">
+             <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-emerald-400 tracking-wide">Personal Projects</h2>
+            <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-8">
+                <h3 class="text-2xl font-bold mb-2 text-white">JAVELIN: Automated Penetration Testing Tool</h3>
+                <p class="text-slate-400 mb-4">An automated tool leveraging Deep Reinforcement Learning to identify and exploit system vulnerabilities, combining deep learning with traditional security tools to enhance efficiency.</p>
+                <div class="flex flex-wrap gap-2" id="project-tags">
+                    <!-- Project tags injected here -->
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="animated-section">
+             <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-emerald-400 tracking-wide">Education & Certifications</h2>
+            <div class="text-center">
+                <p class="text-xl text-white font-semibold">BSc (Hons) Computer Security (2:1)</p>
+                <p class="text-slate-400 mb-8">University of Plymouth, UK</p>
+                <div class="flex flex-wrap justify-center gap-3" id="certifications">
+                    <!-- Certifications injected here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-900 border-t border-slate-800 mt-16">
+        <div class="container mx-auto px-6 py-8 text-center text-slate-400">
+            <p class="text-2xl font-bold text-white mb-2">Let's Connect</p>
+            <p class="mb-4">Feel free to reach out for collaborations or a friendly chat.</p>
+            <a href="mailto:ravindumahelrathnayaka@gmail.com" class="text-emerald-400 hover:underline transition text-lg">ravindumahelrathnayaka@gmail.com</a>
+            <p class="mt-8 text-sm text-slate-500">&copy; 2025 Ravindu Mahel Rathnayaka. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- DATA ---
+            const expertiseData = [
+                { title: "Penetration Testing", description: "Web Application, API, Infrastructure, Red Teaming, Social Engineering." },
+                { title: "Vulnerability Assessment", description: "Automated & Manual Scanning, Risk Prioritization, and Remediation guidance." },
+                { title: "Security Operations", description: "SIEM (QRadar, FortiSIEM, Wazuh), XDR/EDR, Incident Management." },
+                { title: "Security Tools", description: "Proficient with Burp Suite, Metasploit, Acunetix, Nmap, Cobalt Strike, and custom scripts." },
+                { title: "Frameworks & Standards", description: "Deep understanding of OWASP Top 10, MITRE ATT&CK, Unified Kill Chain, and CVSS scoring." },
+                { title: "Digital Forensics", description: "Skilled in evidence collection, analysis, and reporting for incident response." },
+            ];
+            
+            const caseStudiesHTML = `
+                <section id="case-study-globaltech" class="animated-section">
+                    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-emerald-400 tracking-wide">Case Study: Global Tech PenTest</h2>
+                    <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-6 md:p-8 grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-4 text-white">Comprehensive Penetration Test</h3>
+                            <p class="text-slate-400 mb-4">Performed an in-depth penetration test of a web application and its associated APIs for a global leader in eye-tracking technology.</p>
+                            <h4 class="font-semibold text-lg mb-2 text-emerald-400">Key Findings:</h4>
+                            <ul class="list-disc list-inside text-slate-400 space-y-1 pl-2">
+                                <li>Exploited a Prototype Pollution vulnerability in a third-party library (Lodash).</li>
+                                <li>Identified a critical Command Injection flaw in the templating engine.</li>
+                                <li>Discovered persistent authentication cookies without expiration.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg mb-4 text-center text-white">Vulnerabilities by Area</h4>
+                            <div class="chart-container bg-slate-900/30 p-4 rounded-lg border border-slate-700">
+                                <canvas id="globalTechChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="case-study-redteaming" class="animated-section">
+                    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-emerald-400 tracking-wide">Case Study: Red Teaming</h2>
+                    <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-6 md:p-8 grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-4 text-white">Social Engineering & Initial Access</h3>
+                            <p class="text-slate-400 mb-4">Executed Phase 1 of a red team engagement simulating adversary TTPs to test the human firewall and technical controls.</p>
+                            <h4 class="font-semibold text-lg mb-2 text-emerald-400">Key Findings:</h4>
+                            <ul class="list-disc list-inside text-slate-400 space-y-1 pl-2">
+                                 <li>Successfully bypassed MFA using Adversary-in-the-Middle (AitM) techniques.</li>
+                                 <li>Compromised a user account and discovered insecure password management practices.</li>
+                                 <li>Identified exposed network services that increased the external attack surface.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg mb-4 text-center text-white">Phishing Campaign Results</h4>
+                            <div class="chart-container bg-slate-900/30 p-4 rounded-lg border border-slate-700">
+                                <canvas id="redTeamingChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section id="case-study-ddos" class="animated-section">
+                    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-emerald-400 tracking-wide">Case Study: DDoS Simulation</h2>
+                    <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-6 md:p-8 grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-4 text-white">DDoS Attack Simulation & Performance Analysis</h3>
+                            <p class="text-slate-400 mb-4">Conducted a DDoS attack simulation to evaluate server resilience, latency, and response reliability under high-volume traffic conditions.</p>
+                            <h4 class="font-semibold text-lg mb-2 text-emerald-400">Key Findings:</h4>
+                            <ul class="list-disc list-inside text-slate-400 space-y-1 pl-2">
+                                <li>Server showed instability with a 32.22% request failure rate.</li>
+                                <li>Significant latency spikes observed, indicating performance bottlenecks.</li>
+                                <li>Confirmed the necessity for rate limiting and resource management controls.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-lg mb-4 text-center text-white">DDoS Attack Performance Over Time</h4>
+                            <div class="chart-container bg-slate-900/30 p-4 rounded-lg border border-slate-700">
+                                <canvas id="ddosChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+            
+            const projectTags = ["TensorFlow", "Nmap", "Metasploit", "Automation", "Machine Learning"];
+            const certifications = ["Ethical Hacking Essentials", "Digital Forensics Essentials", "Network Defense Essentials", "Cisco IT Essentials", "Cybereason (CCTH, CCTA)"];
+
+            // --- DYNAMIC CONTENT INJECTION ---
+            const expertiseContainer = document.querySelector('#expertise .grid');
+            expertiseData.forEach(item => {
+                expertiseContainer.innerHTML += `
+                    <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-white">${item.title}</h3>
+                        <p class="text-slate-400">${item.description}</p>
+                    </div>`;
+            });
+
+            document.getElementById('case-studies').innerHTML += caseStudiesHTML;
+
+            const projectTagsContainer = document.getElementById('project-tags');
+            projectTags.forEach(tag => {
+                projectTagsContainer.innerHTML += `<span class="bg-slate-700 text-emerald-300 text-sm font-medium px-3 py-1 rounded-full">${tag}</span>`;
+            });
+            
+            const certsContainer = document.getElementById('certifications');
+            certifications.forEach(cert => {
+                certsContainer.innerHTML += `<span class="bg-slate-800 border border-slate-700 text-slate-300 text-base font-medium px-4 py-2 rounded-lg">${cert}</span>`;
+            });
+            certsContainer.innerHTML += `<span class="bg-emerald-900 border border-emerald-700 text-emerald-300 text-base font-medium px-4 py-2 rounded-lg">OSCP (In Progress)</span>`;
+
+            // --- SQL LEARNING MODULE ---
+            const sqlModuleContainer = document.getElementById('sql-learning-module');
+            const sqlDataset = [
+                { id: 1, username: "admin", role: "administrator" },
+                { id: 2, username: "alice", role: "user" },
+                { id: 3, username: "bob", role: "user" },
+            ];
+            const lessonsData = [
+                { "id": 1, "title": "What is SQL Injection?", "content": "SQL Injection occurs when untrusted input is inserted directly into a query. This allows attackers to manipulate queries and access unauthorized data." },
+                { "id": 2, "title": "How to Prevent SQL Injection", "content": "Always use parameterized queries, input validation, and ORM frameworks. Never concatenate user input directly into SQL statements." }
+            ];
+            const quizzesData = [
+                { "id": 1, "question": "Which query is safe?", "options": ["SELECT * FROM users WHERE username = 'input'", "SELECT * FROM users WHERE username = ?"], "answer": "SELECT * FROM users WHERE username = ?" }
+            ];
+            const bestPracticesData = [
+                { "id": 1, "title": "Use Parameterized Queries", "description": "Never concatenate user input directly; always use prepared statements." },
+                { "id": 2, "title": "Validate User Input", "description": "Check input length, type, and format before querying the database." },
+                { "id": 3, "title": "Limit Database Privileges", "description": "Only give the application the minimum permissions needed for its queries." }
+            ];
+            const codeExamplesData = [
+                { "id": 1, "language": "Python/Flask", "description": "Safe query example", "code": "cur.execute('SELECT * FROM users WHERE username = ?', (username,))" },
+                { "id": 2, "language": "Node/Postgres", "description": "Safe query example", "code": "client.query('SELECT * FROM users WHERE username = $1', [username])" },
+                { "id": 3, "language": "Java/Spring", "description": "Safe query example", "code": "jdbcTemplate.query('SELECT * FROM users WHERE username = ?', new Object[]{username}, new UserMapper())" }
+            ];
+
+            let sqlMode = 'vulnerable';
+            let quizAnswers = {};
+
+            function renderSQLModule() {
+                const tabs = [
+                    { id: 'simulator', label: 'Simulator' }, { id: 'lessons', label: 'Lessons' },
+                    { id: 'quizzes', label: 'Quizzes' }, { id: 'bestPractices', label: 'OWASP Best Practices' },
+                    { id: 'examples', label: 'Code Examples' }
+                ];
+                
+                let activeTab = 'simulator';
+
+                const renderTabContent = () => {
+                    switch (activeTab) {
+                        case 'simulator': return `
+                            <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-6 md:p-8">
+                                <h3 class="text-2xl font-bold mb-2 text-white">SQL Injection Simulator</h3>
+                                <p class="text-slate-400 mb-6">A safe, client-side demo showing how parameterized queries prevent SQL injection.</p>
+                                <div class="mb-6">
+                                    <h4 class="text-lg font-semibold mb-2 text-slate-300">Mock Database Contents</h4>
+                                    <pre class="bg-slate-900 p-3 rounded-md text-sm text-slate-400 font-mono overflow-x-auto"><code>${JSON.stringify(sqlDataset, null, 2)}</code></pre>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="sql-input" class="block text-sm font-medium text-slate-300 mb-2">Enter username:</label>
+                                    <input id="sql-input" type="text" class="w-full bg-slate-900 border border-slate-600 p-2 rounded-md text-slate-200" placeholder="e.g., admin OR try: ' or '1'='1">
+                                </div>
+                                <div class="flex flex-wrap gap-2 mb-4">
+                                    <button id="sql-vulnerable-btn" class="px-4 py-2 rounded-md text-sm font-semibold bg-red-500 text-white">Vulnerable Mode</button>
+                                    <button id="sql-safe-btn" class="px-4 py-2 rounded-md text-sm font-semibold bg-slate-700 hover:bg-slate-600">Safe Mode</button>
+                                </div>
+                                <div class="mb-4">
+                                    <p class="text-sm text-slate-400 mb-1">Simulated Query:</p>
+                                    <code id="sql-query-display" class="block bg-slate-900 p-3 rounded-md text-sm text-emerald-300 font-mono break-words">SELECT * FROM users WHERE username = ''</code>
+                                </div>
+                                <button id="sql-run-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-md w-full sm:w-auto">Run Query</button>
+                                <div id="sql-result" class="mt-4"></div>
+                            </div>`;
+                        case 'lessons': return lessonsData.map(l => `
+                            <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-6 mb-4">
+                                <h3 class="text-xl font-bold text-white mb-2">${l.title}</h3>
+                                <p class="text-slate-300">${l.content}</p>
+                            </div>`).join('');
+                        case 'quizzes': return `
+                            <div class="space-y-6">
+                                ${quizzesData.map(q => `
+                                <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-6">
+                                    <h4 class="text-lg font-semibold text-emerald-400 mb-4">${q.question}</h4>
+                                    <div class="space-y-2">
+                                        ${q.options.map(opt => `
+                                        <label class="flex items-center gap-3 cursor-pointer p-2 rounded-md hover:bg-slate-700/50">
+                                            <input type="radio" name="quiz-${q.id}" value="${opt}" class="form-radio bg-slate-700 border-slate-500 text-emerald-500 focus:ring-emerald-500">
+                                            <span class="text-slate-300">${opt}</span>
+                                        </label>`).join('')}
+                                    </div>
+                                </div>`).join('')}
+                                <div id="quiz-score" class="mt-4 text-center"></div>
+                            </div>`;
+                        case 'bestPractices': return bestPracticesData.map(bp => `
+                            <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-6 mb-4">
+                                <h4 class="font-semibold text-white text-lg">${bp.title}</h4>
+                                <p class="text-slate-300 mt-1">${bp.description}</p>
+                            </div>`).join('');
+                        case 'examples': return codeExamplesData.map(ex => `
+                            <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-6 mb-4">
+                                <h4 class="font-semibold text-white mb-2">${ex.language}: ${ex.description}</h4>
+                                <pre class="bg-slate-900 p-3 rounded-md overflow-x-auto text-sm text-emerald-300 font-mono"><code>${ex.code}</code></pre>
+                            </div>`).join('');
+                        default: return '';
+                    }
+                };
+
+                sqlModuleContainer.innerHTML = `
+                    <div class="flex gap-2 mb-6 flex-wrap border-b border-slate-700">
+                        ${tabs.map(tab => `<button data-tab="${tab.id}" class="sql-tab px-4 py-2 font-semibold rounded-t-md text-sm ${tab.id === activeTab ? 'bg-emerald-500 text-white' : 'bg-transparent text-slate-400 hover:bg-slate-700'}">${tab.label}</button>`).join('')}
+                    </div>
+                    <div id="sql-tab-content">${renderTabContent()}</div>
+                `;
+
+                document.querySelectorAll('.sql-tab').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        activeTab = e.target.dataset.tab;
+                        renderSQLModule();
+                    });
+                });
+                
+                if (activeTab === 'simulator') attachSimulatorListeners();
+                if (activeTab === 'quizzes') attachQuizListeners();
+            }
+
+            function attachSimulatorListeners() {
+                const inputEl = document.getElementById('sql-input');
+                const queryDisplay = document.getElementById('sql-query-display');
+                
+                inputEl.addEventListener('input', () => {
+                    queryDisplay.textContent = sqlMode === 'vulnerable' 
+                        ? `SELECT * FROM users WHERE username = '${inputEl.value}'`
+                        : `SELECT * FROM users WHERE username = ?; (parameter: "${inputEl.value}")`;
+                });
+
+                document.getElementById('sql-vulnerable-btn').addEventListener('click', () => {
+                    sqlMode = 'vulnerable';
+                    document.getElementById('sql-vulnerable-btn').className = 'px-4 py-2 rounded-md text-sm font-semibold bg-red-500 text-white';
+                    document.getElementById('sql-safe-btn').className = 'px-4 py-2 rounded-md text-sm font-semibold bg-slate-700 hover:bg-slate-600';
+                    queryDisplay.textContent = `SELECT * FROM users WHERE username = '${inputEl.value}'`;
+                });
+                
+                document.getElementById('sql-safe-btn').addEventListener('click', () => {
+                    sqlMode = 'safe';
+                    document.getElementById('sql-safe-btn').className = 'px-4 py-2 rounded-md text-sm font-semibold bg-emerald-500 text-white';
+                    document.getElementById('sql-vulnerable-btn').className = 'px-4 py-2 rounded-md text-sm font-semibold bg-slate-700 hover:bg-slate-600';
+                    queryDisplay.textContent = `SELECT * FROM users WHERE username = ?; (parameter: "${inputEl.value}")`;
+                });
+
+                document.getElementById('sql-run-btn').addEventListener('click', () => {
+                    let resultData;
+                    const inputValue = inputEl.value;
+                    if (sqlMode === "vulnerable") {
+                        if (inputValue.toLowerCase().includes("' or '1'='1")) {
+                            resultData = { success: true, message: "✅ Injection successful! All user records returned:", data: sqlDataset };
+                        } else {
+                            const match = sqlDataset.find(u => u.username === inputValue);
+                            resultData = match ? { success: true, message: "User found:", data: [match] } : { success: false, message: "❌ No results found." };
+                        }
+                    } else {
+                        if (inputValue.toLowerCase().includes("' or '1'='1")) {
+                            resultData = { success: false, message: "❌ Injection failed. Input treated as literal string." };
+                        } else {
+                            const match = sqlDataset.find(u => u.username === inputValue);
+                            resultData = match ? { success: true, message: "User found:", data: [match] } : { success: false, message: "❌ No results found." };
+                        }
+                    }
+                    const resultContainer = document.getElementById('sql-result');
+                    resultContainer.className = `mt-4 p-4 rounded-md text-sm border ${resultData.success ? 'bg-emerald-900/50 border-emerald-700 text-emerald-200' : 'bg-red-900/50 border-red-700 text-red-200'}`;
+                    resultContainer.innerHTML = `<p class="font-semibold mb-2">${resultData.message}</p>${resultData.data ? `<pre class="bg-slate-900 p-2 rounded-md overflow-x-auto"><code>${JSON.stringify(resultData.data, null, 2)}</code></pre>` : ''}`;
+                });
+            }
+            
+            function attachQuizListeners() {
+                document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                    radio.addEventListener('change', (e) => {
+                        const [_, quizId] = e.target.name.split('-');
+                        quizAnswers[quizId] = e.target.value;
+                        if (Object.keys(quizAnswers).length === quizzesData.length) {
+                            const score = quizzesData.reduce((acc, q) => acc + (quizAnswers[q.id] === q.answer ? 1 : 0), 0);
+                            document.getElementById('quiz-score').innerHTML = `<p class="text-lg font-semibold text-emerald-400">Your Score: ${score} / ${quizzesData.length}</p>`;
+                        }
+                    });
+                });
+            }
+            
+            renderSQLModule();
+
+            // --- ANIMATIONS ---
+            const animatedElements = document.querySelectorAll('.animated-section, .animated-counter, .chart-container');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        if (entry.target.classList.contains('animated-section')) {
+                            entry.target.classList.add('is-visible');
+                        }
+                        if (entry.target.classList.contains('animated-counter')) {
+                            animateCounter(entry.target);
+                        }
+                        if (entry.target.classList.contains('chart-container')) {
+                           const canvas = entry.target.querySelector('canvas');
+                           if(canvas && !canvas.chart) createChart(canvas.id);
+                        }
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3, rootMargin: "0px 0px -50px 0px" });
+
+            animatedElements.forEach(el => observer.observe(el));
+
+            function animateCounter(element) {
+                let start = 0;
+                const end = parseInt(element.dataset.target, 10);
+                if (start === end || isNaN(end)) return;
+                const duration = 2000;
+                const incrementTime = Math.abs(Math.floor(duration / end)) || 1;
+                const timer = setInterval(() => {
+                    start += 1;
+                    if (start >= end) {
+                        element.textContent = end.toLocaleString();
+                        clearInterval(timer);
+                    } else {
+                        element.textContent = start.toLocaleString();
+                    }
+                }, incrementTime);
+            }
+
+            // --- CHARTS ---
+            const animationConfig = { duration: 1200, easing: 'easeInOutQuart', delay: 200 };
+            const chartConfigs = {
+                fintechChart: { type: 'doughnut', data: { labels: ['CSRF', 'Missing Headers', 'Outdated Libraries', 'Cookie Issues', 'HSTS Misconfig'], datasets: [{ data: [1, 1, 1, 1, 1], backgroundColor: ['#34d399', '#6ee7b7', '#a7f3d0', '#10b981', '#059669'], borderColor: '#1e293b', borderWidth: 3 }] }, options: { animation: animationConfig, responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } } } },
+                globalTechChart: { type: 'bar', data: { labels: ['Web Application', 'API'], datasets: [{ label: 'High Severity', data: [3, 2], backgroundColor: '#34d399' }, { label: 'Medium Severity', data: [5, 2], backgroundColor: '#10b981' }] }, options: { animation: animationConfig, responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { color: '#94a3b8', stepSize: 1 }, grid: { color: '#334155' } }, x: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } } }, plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } } } },
+                redTeamingChart: { type: 'bar', data: { labels: ['Campaign #1', 'Campaign #3', 'Campaign #4'], datasets: [{ label: 'Clicks', data: [23, 12, 1], backgroundColor: '#34d399' }, { label: 'Submissions/Compromises', data: [18, 0, 1], backgroundColor: '#10b981' }] }, options: { animation: animationConfig, indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: { x: { beginAtZero: true, ticks: { stepSize: 5, color: '#94a3b8' }, grid: { color: '#334155' } }, y: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } } }, plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } } } },
+                ddosChart: { type: 'line', data: { labels: ['0s', '10s', '20s', '30s', '40s', '50s'], datasets: [{ label: 'Server Latency (ms)', data: [6500, 16000, 28000, 36000, 48000, 25000], borderColor: '#34d399', backgroundColor: 'rgba(52, 211, 153, 0.2)', fill: true, tension: 0.4 }] }, options: { animation: animationConfig, responsive: true, maintainAspectRatio: false, scales: { y: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } }, x: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } } }, plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } } } },
+                dbirChart: { type: 'bar', data: { labels: ['Social Eng.', 'Web App Attacks', 'System Intrusion', 'Misc. Errors'], datasets: [{ label: '% of Breaches', data: [36, 28, 20, 17], backgroundColor: ['#34d399', '#10b981', '#059669', '#047857'] }] }, options: { animation: animationConfig, responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { color: '#94a3b8', callback: (v) => v + '%' } }, x: { ticks: { color: '#94a3b8' } } } } }
+            };
+
+            function createChart(canvasId) {
+                const canvas = document.getElementById(canvasId);
+                if (canvas && chartConfigs[canvasId]) {
+                    canvas.chart = new Chart(canvas.getContext('2d'), chartConfigs[canvasId]);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

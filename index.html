@@ -35,6 +35,10 @@
                 height: 350px; 
             } 
         }
+        .sql-tab.active {
+            background-color: #10b981; /* emerald-500 */
+            color: white;
+        }
     </style>
 </head>
 <body class="antialiased">
@@ -329,6 +333,7 @@
 
             let sqlMode = 'vulnerable';
             let quizAnswers = {};
+            let activeSqlTab = 'simulator';
 
             function renderSQLModule() {
                 const tabs = [
@@ -336,11 +341,9 @@
                     { id: 'quizzes', label: 'Quizzes' }, { id: 'bestPractices', label: 'OWASP Best Practices' },
                     { id: 'examples', label: 'Code Examples' }
                 ];
-                
-                let activeTab = 'simulator';
 
                 const renderTabContent = () => {
-                    switch (activeTab) {
+                    switch (activeSqlTab) {
                         case 'simulator': return `
                             <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-6 md:p-8">
                                 <h3 class="text-2xl font-bold mb-2 text-white">SQL Injection Simulator</h3>
@@ -354,8 +357,8 @@
                                     <input id="sql-input" type="text" class="w-full bg-slate-900 border border-slate-600 p-2 rounded-md text-slate-200" placeholder="e.g., admin OR try: ' or '1'='1">
                                 </div>
                                 <div class="flex flex-wrap gap-2 mb-4">
-                                    <button id="sql-vulnerable-btn" class="px-4 py-2 rounded-md text-sm font-semibold bg-red-500 text-white">Vulnerable Mode</button>
-                                    <button id="sql-safe-btn" class="px-4 py-2 rounded-md text-sm font-semibold bg-slate-700 hover:bg-slate-600">Safe Mode</button>
+                                    <button id="sql-vulnerable-btn" class="px-4 py-2 rounded-md text-sm font-semibold ${sqlMode === 'vulnerable' ? 'bg-red-500 text-white' : 'bg-slate-700 hover:bg-slate-600'}">Vulnerable Mode</button>
+                                    <button id="sql-safe-btn" class="px-4 py-2 rounded-md text-sm font-semibold ${sqlMode === 'safe' ? 'bg-emerald-500 text-white' : 'bg-slate-700 hover:bg-slate-600'}">Safe Mode</button>
                                 </div>
                                 <div class="mb-4">
                                     <p class="text-sm text-slate-400 mb-1">Simulated Query:</p>
@@ -377,7 +380,7 @@
                                     <div class="space-y-2">
                                         ${q.options.map(opt => `
                                         <label class="flex items-center gap-3 cursor-pointer p-2 rounded-md hover:bg-slate-700/50">
-                                            <input type="radio" name="quiz-${q.id}" value="${opt}" class="form-radio bg-slate-700 border-slate-500 text-emerald-500 focus:ring-emerald-500">
+                                            <input type="radio" name="quiz-${q.id}" value="${opt}" class="form-radio bg-slate-700 border-slate-500 text-emerald-500 focus:ring-emerald-500" ${quizAnswers[q.id] === opt ? 'checked' : ''}>
                                             <span class="text-slate-300">${opt}</span>
                                         </label>`).join('')}
                                     </div>
@@ -400,44 +403,43 @@
 
                 sqlModuleContainer.innerHTML = `
                     <div class="flex gap-2 mb-6 flex-wrap border-b border-slate-700">
-                        ${tabs.map(tab => `<button data-tab="${tab.id}" class="sql-tab px-4 py-2 font-semibold rounded-t-md text-sm ${tab.id === activeTab ? 'bg-emerald-500 text-white' : 'bg-transparent text-slate-400 hover:bg-slate-700'}">${tab.label}</button>`).join('')}
+                        ${tabs.map(tab => `<button data-tab="${tab.id}" class="sql-tab px-4 py-2 font-semibold rounded-t-md text-sm ${tab.id === activeSqlTab ? 'active' : ''}">${tab.label}</button>`).join('')}
                     </div>
                     <div id="sql-tab-content">${renderTabContent()}</div>
                 `;
 
                 document.querySelectorAll('.sql-tab').forEach(button => {
                     button.addEventListener('click', (e) => {
-                        activeTab = e.target.dataset.tab;
+                        activeSqlTab = e.target.dataset.tab;
                         renderSQLModule();
                     });
                 });
                 
-                if (activeTab === 'simulator') attachSimulatorListeners();
-                if (activeTab === 'quizzes') attachQuizListeners();
+                if (activeSqlTab === 'simulator') attachSimulatorListeners();
+                if (activeSqlTab === 'quizzes') attachQuizListeners();
             }
 
             function attachSimulatorListeners() {
                 const inputEl = document.getElementById('sql-input');
                 const queryDisplay = document.getElementById('sql-query-display');
                 
-                inputEl.addEventListener('input', () => {
+                function updateQueryDisplay() {
                     queryDisplay.textContent = sqlMode === 'vulnerable' 
                         ? `SELECT * FROM users WHERE username = '${inputEl.value}'`
                         : `SELECT * FROM users WHERE username = ?; (parameter: "${inputEl.value}")`;
-                });
+                }
+                
+                inputEl.addEventListener('input', updateQueryDisplay);
+                updateQueryDisplay(); // Initial display
 
                 document.getElementById('sql-vulnerable-btn').addEventListener('click', () => {
                     sqlMode = 'vulnerable';
-                    document.getElementById('sql-vulnerable-btn').className = 'px-4 py-2 rounded-md text-sm font-semibold bg-red-500 text-white';
-                    document.getElementById('sql-safe-btn').className = 'px-4 py-2 rounded-md text-sm font-semibold bg-slate-700 hover:bg-slate-600';
-                    queryDisplay.textContent = `SELECT * FROM users WHERE username = '${inputEl.value}'`;
+                    renderSQLModule();
                 });
                 
                 document.getElementById('sql-safe-btn').addEventListener('click', () => {
                     sqlMode = 'safe';
-                    document.getElementById('sql-safe-btn').className = 'px-4 py-2 rounded-md text-sm font-semibold bg-emerald-500 text-white';
-                    document.getElementById('sql-vulnerable-btn').className = 'px-4 py-2 rounded-md text-sm font-semibold bg-slate-700 hover:bg-slate-600';
-                    queryDisplay.textContent = `SELECT * FROM users WHERE username = ?; (parameter: "${inputEl.value}")`;
+                    renderSQLModule();
                 });
 
                 document.getElementById('sql-run-btn').addEventListener('click', () => {
@@ -465,7 +467,7 @@
             }
             
             function attachQuizListeners() {
-                document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                document.querySelectorAll('input[type="radio"][name^="quiz-"]').forEach(radio => {
                     radio.addEventListener('change', (e) => {
                         const [_, quizId] = e.target.name.split('-');
                         quizAnswers[quizId] = e.target.value;
@@ -497,25 +499,33 @@
                         observer.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.3, rootMargin: "0px 0px -50px 0px" });
+            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
 
             animatedElements.forEach(el => observer.observe(el));
 
             function animateCounter(element) {
                 let start = 0;
                 const end = parseInt(element.dataset.target, 10);
-                if (start === end || isNaN(end)) return;
+                if (start === end || isNaN(end)) {
+                    element.textContent = end.toLocaleString();
+                    return;
+                };
                 const duration = 2000;
-                const incrementTime = Math.abs(Math.floor(duration / end)) || 1;
+                const range = end - start;
+                let current = start;
+                const increment = end > start ? 1 : -1;
+                const stepTime = Math.abs(Math.floor(duration / range));
+
                 const timer = setInterval(() => {
-                    start += 1;
-                    if (start >= end) {
-                        element.textContent = end.toLocaleString();
-                        clearInterval(timer);
-                    } else {
-                        element.textContent = start.toLocaleString();
-                    }
-                }, incrementTime);
+                    current += increment;
+                     if(current >= end) {
+                         current = end;
+                         element.textContent = current.toLocaleString();
+                         clearInterval(timer);
+                     } else {
+                         element.textContent = current.toLocaleString();
+                     }
+                }, stepTime > 0 ? stepTime : 1);
             }
 
             // --- CHARTS ---
@@ -530,7 +540,7 @@
 
             function createChart(canvasId) {
                 const canvas = document.getElementById(canvasId);
-                if (canvas && chartConfigs[canvasId]) {
+                if (canvas && chartConfigs[canvasId] && !canvas.chart) {
                     canvas.chart = new Chart(canvas.getContext('2d'), chartConfigs[canvasId]);
                 }
             }

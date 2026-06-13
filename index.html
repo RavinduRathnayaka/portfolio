@@ -1,550 +1,1168 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ravindu Mahel Rathnayaka | Cyber Security Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0f172a; /* slate-900 */
-            color: #cbd5e1; /* slate-300 */
-        }
-        .animated-section {
-            transition: opacity 1s ease-in, transform 1s ease-in;
-            opacity: 0;
-            transform: translateY(2rem);
-        }
-        .animated-section.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .chart-container { 
-            position: relative; 
-            width: 100%; 
-            max-width: 500px; 
-            margin: auto; 
-            height: 300px; 
-            max-height: 350px; 
-        }
-        @media (min-width: 768px) { 
-            .chart-container { 
-                height: 350px; 
-            } 
-        }
-        .sql-tab.active {
-            background-color: #10b981; /* emerald-500 */
-            color: white;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ravindu Mahel | Offensive Security Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050a0f;
+  --bg2:#0a1220;
+  --bg3:#0d1b2a;
+  --surface:#0f2235;
+  --surface2:#132840;
+  --accent:#00ff88;
+  --accent2:#00c4ff;
+  --accent3:#ff4d6d;
+  --warn:#ffd60a;
+  --text:#e2f0ff;
+  --muted:#6b8aad;
+  --border:#1a3350;
+  --red:#ff3a5c;
+  --green:#00ff88;
+  --mono:'JetBrains Mono',monospace;
+  --sans:'Space Grotesk',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden;line-height:1.6}
+
+/* CANVAS */
+#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.35}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;background:rgba(5,10,15,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-brand{font-family:var(--mono);font-size:1rem;color:var(--accent);letter-spacing:0.05em}
+.nav-brand span{color:var(--muted)}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{font-family:var(--mono);font-size:0.75rem;color:var(--muted);text-decoration:none;letter-spacing:0.1em;transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-status{display:flex;align-items:center;gap:0.5rem;font-family:var(--mono);font-size:0.7rem;color:var(--accent)}
+.pulse{width:7px;height:7px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(0,255,136,.4)}50%{opacity:.7;box-shadow:0 0 0 6px rgba(0,255,136,0)}}
+
+/* MAIN LAYOUT */
+main{position:relative;z-index:1;padding-top:5rem}
+.section{padding:5rem 2rem;max-width:1100px;margin:0 auto}
+.section-tag{font-family:var(--mono);font-size:0.7rem;color:var(--accent);letter-spacing:0.2em;margin-bottom:0.75rem;opacity:.8}
+.section-title{font-size:2.2rem;font-weight:700;color:var(--text);margin-bottom:0.5rem}
+.section-sub{color:var(--muted);font-size:1rem;margin-bottom:3rem;max-width:600px}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding:0 2rem;max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.hero-content{flex:1}
+.hero-eyebrow{font-family:var(--mono);font-size:0.8rem;color:var(--accent2);letter-spacing:0.2em;margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem}
+.hero-eyebrow::before{content:'';display:inline-block;width:2rem;height:1px;background:var(--accent2)}
+.hero-name{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:700;line-height:1.05;margin-bottom:1rem}
+.hero-name .highlight{color:var(--accent);position:relative}
+.hero-title{font-family:var(--mono);font-size:clamp(0.85rem,2vw,1.1rem);color:var(--muted);margin-bottom:2rem;min-height:2em}
+.hero-stats{display:flex;gap:2.5rem;margin:2.5rem 0}
+.stat{border-left:2px solid var(--accent);padding-left:1rem}
+.stat-num{font-family:var(--mono);font-size:1.8rem;font-weight:700;color:var(--accent);display:block}
+.stat-label{font-size:0.75rem;color:var(--muted);letter-spacing:.05em}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+.btn-primary{background:var(--accent);color:#000;font-family:var(--mono);font-weight:700;font-size:0.8rem;padding:.75rem 1.75rem;border:none;cursor:pointer;letter-spacing:.1em;transition:all .2s;text-decoration:none;display:inline-block}
+.btn-primary:hover{background:#00cc6a;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--accent2);font-family:var(--mono);font-weight:500;font-size:0.8rem;padding:.75rem 1.75rem;border:1px solid var(--accent2);cursor:pointer;letter-spacing:.1em;transition:all .2s;text-decoration:none;display:inline-block}
+.btn-ghost:hover{background:rgba(0,196,255,.08);transform:translateY(-2px)}
+.htb-badge{display:flex;align-items:center;gap:.75rem;margin-top:2.5rem;padding:.75rem 1.25rem;background:var(--surface);border:1px solid var(--border);width:fit-content}
+.htb-rank{font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+.htb-val{color:var(--accent);font-weight:700}
+
+/* HERO VISUAL */
+.hero-visual{flex:0 0 380px;display:flex;align-items:center;justify-content:center;padding:2rem}
+.terminal-box{background:var(--bg2);border:1px solid var(--border);padding:1.5rem;width:100%;font-family:var(--mono);font-size:0.75rem;position:relative;overflow:hidden}
+.terminal-bar{display:flex;gap:.5rem;margin-bottom:1.2rem;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot.red{background:#ff5f57}.dot.yellow{background:#febc2e}.dot.green{background:#28c840}
+.terminal-title{font-size:.65rem;color:var(--muted);margin-left:auto}
+.t-line{margin:.3rem 0;color:var(--muted)}
+.t-line .cmd{color:var(--accent)}
+.t-line .path{color:var(--accent2)}
+.t-line .val{color:var(--warn)}
+.t-line .err{color:var(--red)}
+.t-line .ok{color:var(--green)}
+.t-cursor{display:inline-block;width:8px;height:14px;background:var(--accent);animation:blink .8s step-end infinite;vertical-align:middle;margin-left:2px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* SKILLS GRID */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+.skill-card{background:var(--surface);border:1px solid var(--border);padding:1.5rem;transition:all .3s;position:relative;overflow:hidden}
+.skill-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,255,136,.03),transparent);pointer-events:none}
+.skill-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.skill-icon{font-size:1.5rem;margin-bottom:.75rem}
+.skill-name{font-weight:600;color:var(--text);margin-bottom:.5rem;font-size:.95rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+.tag{font-family:var(--mono);font-size:.62rem;background:rgba(0,255,136,.07);color:var(--accent);border:1px solid rgba(0,255,136,.2);padding:.2rem .55rem;letter-spacing:.05em}
+.tag.blue{background:rgba(0,196,255,.07);color:var(--accent2);border-color:rgba(0,196,255,.2)}
+.tag.red{background:rgba(255,61,92,.07);color:var(--red);border-color:rgba(255,61,92,.2)}
+
+/* EXPERIENCE */
+.exp-timeline{position:relative;padding-left:2rem}
+.exp-timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--accent),transparent)}
+.exp-item{position:relative;margin-bottom:2.5rem;padding-left:1.5rem}
+.exp-dot{position:absolute;left:-2.3rem;top:.4rem;width:10px;height:10px;background:var(--accent);border-radius:50%;box-shadow:0 0 10px rgba(0,255,136,.5)}
+.exp-period{font-family:var(--mono);font-size:.7rem;color:var(--accent2);letter-spacing:.1em;margin-bottom:.3rem}
+.exp-role{font-size:1.05rem;font-weight:600;color:var(--text);margin-bottom:.2rem}
+.exp-company{font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-bottom:.75rem}
+.exp-bullets{list-style:none;padding:0}
+.exp-bullets li{font-size:.88rem;color:var(--muted);margin:.4rem 0;padding-left:1.25rem;position:relative}
+.exp-bullets li::before{content:'›';position:absolute;left:0;color:var(--accent);font-weight:700}
+
+/* CVE CARD */
+.cve-card{background:var(--bg2);border:1px solid var(--red);padding:2rem;margin-bottom:2rem;position:relative;overflow:hidden}
+.cve-card::before{content:'CVE';position:absolute;right:-1rem;top:-1rem;font-family:var(--mono);font-size:6rem;font-weight:700;color:rgba(255,61,92,.04);line-height:1}
+.cve-id{font-family:var(--mono);font-size:.8rem;color:var(--red);letter-spacing:.15em;margin-bottom:.5rem}
+.cve-title{font-size:1.1rem;font-weight:600;color:var(--text);margin-bottom:.5rem}
+.cve-score{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,61,92,.1);border:1px solid rgba(255,61,92,.3);padding:.3rem .75rem;font-family:var(--mono);font-size:.75rem;color:var(--red);margin-bottom:1rem}
+.cvss-bar{height:6px;background:var(--surface);border-radius:3px;overflow:hidden;margin:.5rem 0}
+.cvss-fill{height:100%;background:linear-gradient(90deg,var(--warn),var(--red));border-radius:3px;transition:width 1.5s ease}
+.github-link{font-family:var(--mono);font-size:.75rem;color:var(--accent2);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+.github-link:hover{border-color:var(--accent2)}
+
+/* DEMO TABS */
+.demo-container{background:var(--bg2);border:1px solid var(--border)}
+.demo-tabs{display:flex;border-bottom:1px solid var(--border)}
+.demo-tab{font-family:var(--mono);font-size:.75rem;padding:.85rem 1.5rem;background:none;border:none;color:var(--muted);cursor:pointer;letter-spacing:.08em;transition:all .2s;border-bottom:2px solid transparent}
+.demo-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.demo-tab:hover:not(.active){color:var(--text)}
+.demo-pane{display:none;padding:2rem}
+.demo-pane.active{display:block}
+
+/* TERMINAL INPUT */
+.term-input-row{display:flex;align-items:center;gap:.75rem;background:var(--bg);border:1px solid var(--border);padding:.6rem 1rem;margin:.75rem 0}
+.term-prompt{font-family:var(--mono);font-size:.8rem;color:var(--accent);white-space:nowrap}
+.term-input{flex:1;background:none;border:none;color:var(--text);font-family:var(--mono);font-size:.8rem;outline:none}
+.term-btn{font-family:var(--mono);font-size:.7rem;padding:.4rem 1rem;cursor:pointer;border:none;letter-spacing:.08em;transition:all .2s}
+.term-btn.run{background:var(--accent);color:#000;font-weight:700}
+.term-btn.run:hover{background:#00cc6a}
+.term-btn.clear{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.term-btn.clear:hover{color:var(--text)}
+.term-output{background:var(--bg);border:1px solid var(--border);padding:1rem;font-family:var(--mono);font-size:.78rem;min-height:140px;margin-top:.5rem;white-space:pre-wrap;word-break:break-all}
+.out-ok{color:var(--green)}
+.out-warn{color:var(--warn)}
+.out-err{color:var(--red)}
+.out-info{color:var(--accent2)}
+.out-dim{color:var(--muted)}
+
+/* MODE SWITCH */
+.mode-switch{display:flex;gap:.5rem;margin:.75rem 0}
+.mode-btn{font-family:var(--mono);font-size:.7rem;padding:.4rem 1rem;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s}
+.mode-btn.vuln.active{background:rgba(255,61,92,.15);border-color:var(--red);color:var(--red)}
+.mode-btn.safe.active{background:rgba(0,255,136,.1);border-color:var(--accent);color:var(--accent)}
+.mode-badge{font-size:.65rem;padding:.15rem .5rem;border-radius:2px;margin-left:.5rem}
+.mode-badge.vuln{background:rgba(255,61,92,.15);color:var(--red)}
+.mode-badge.safe{background:rgba(0,255,136,.1);color:var(--accent)}
+.query-preview{font-family:var(--mono);font-size:.75rem;background:var(--surface);border:1px solid var(--border);padding:.75rem 1rem;color:var(--warn);margin:.5rem 0;overflow-x:auto}
+.injection-str{color:var(--red);text-decoration:underline;text-decoration-color:rgba(255,61,92,.4)}
+
+/* PT DEMO */
+.pt-steps{display:grid;gap:.75rem;margin-top:.75rem}
+.pt-step{background:var(--surface);border:1px solid var(--border);padding:1rem;cursor:pointer;transition:all .2s;position:relative}
+.pt-step:hover{border-color:var(--accent2)}
+.pt-step.running{border-color:var(--accent2);animation:scanning 1.5s ease-in-out infinite}
+.pt-step.done{border-color:var(--accent)}
+.pt-step.fail{border-color:var(--red)}
+@keyframes scanning{0%,100%{box-shadow:0 0 0 0 rgba(0,196,255,0)}50%{box-shadow:0 0 12px rgba(0,196,255,.2)}}
+.pt-step-header{display:flex;align-items:center;gap:.75rem}
+.step-num{font-family:var(--mono);font-size:.65rem;color:var(--muted);min-width:1.5rem}
+.step-name{font-size:.88rem;font-weight:600;color:var(--text)}
+.step-status{margin-left:auto;font-family:var(--mono);font-size:.65rem;padding:.2rem .6rem;border-radius:2px}
+.status-idle{background:var(--surface2);color:var(--muted)}
+.status-run{background:rgba(0,196,255,.1);color:var(--accent2)}
+.status-ok{background:rgba(0,255,136,.1);color:var(--accent)}
+.status-fail{background:rgba(255,61,92,.1);color:var(--red)}
+.step-detail{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-top:.6rem;padding-top:.6rem;border-top:1px solid var(--border);display:none;white-space:pre-wrap;line-height:1.8}
+.pt-step.done .step-detail,.pt-step.fail .step-detail{display:block}
+
+/* FINDINGS TABLE */
+.findings-table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.8rem}
+.findings-table th{font-family:var(--mono);font-size:.65rem;color:var(--muted);letter-spacing:.1em;padding:.6rem 1rem;border-bottom:1px solid var(--border);text-align:left}
+.findings-table td{padding:.7rem 1rem;border-bottom:1px solid rgba(26,51,80,.5);color:var(--text)}
+.sev{font-family:var(--mono);font-size:.65rem;padding:.2rem .55rem;font-weight:700}
+.sev.crit{background:rgba(255,61,92,.15);color:var(--red)}
+.sev.high{background:rgba(255,214,10,.12);color:var(--warn)}
+.sev.med{background:rgba(0,196,255,.1);color:var(--accent2)}
+.sev.low{background:rgba(0,255,136,.07);color:var(--accent)}
+
+/* CERTS */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.cert-card{background:var(--surface);border:1px solid var(--border);padding:1.25rem;transition:border-color .2s}
+.cert-card:hover{border-color:var(--accent)}
+.cert-label{font-family:var(--mono);font-size:.7rem;color:var(--accent2);letter-spacing:.1em;margin-bottom:.3rem}
+.cert-name{font-size:.9rem;font-weight:600;color:var(--text)}
+.cert-issuer{font-size:.75rem;color:var(--muted);margin-top:.2rem}
+.cert-card.featured{border-color:var(--accent)}
+.cert-card.featured .cert-label{color:var(--accent)}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem}
+.proj-card{background:var(--surface);border:1px solid var(--border);padding:1.5rem;transition:all .3s;position:relative}
+.proj-card:hover{border-color:var(--accent2);transform:translateY(-3px)}
+.proj-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem}
+.proj-name{font-weight:600;font-size:1rem;color:var(--text)}
+.proj-link{font-family:var(--mono);font-size:.65rem;color:var(--accent2);text-decoration:none;border:1px solid rgba(0,196,255,.3);padding:.2rem .6rem;transition:all .2s}
+.proj-link:hover{background:rgba(0,196,255,.08)}
+.proj-desc{font-size:.85rem;color:var(--muted);line-height:1.6;margin-bottom:1rem}
+.proj-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+
+/* HTB */
+.htb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem}
+.htb-stat{background:var(--surface);border:1px solid var(--border);padding:1.5rem;text-align:center}
+.htb-stat-val{font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--accent);display:block}
+.htb-stat-label{font-size:.75rem;color:var(--muted);margin-top:.25rem}
+.htb-profile-link{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.75rem;color:var(--accent2);text-decoration:none;border:1px solid rgba(0,196,255,.3);padding:.6rem 1.25rem;transition:all .2s}
+.htb-profile-link:hover{background:rgba(0,196,255,.08)}
+
+/* SKILL BARS */
+.skill-bar-group{margin-bottom:1rem}
+.skill-bar-header{display:flex;justify-content:space-between;margin-bottom:.4rem}
+.skill-bar-name{font-family:var(--mono);font-size:.75rem;color:var(--text)}
+.skill-bar-pct{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.skill-bar-track{height:4px;background:var(--surface2);overflow:hidden;border-radius:2px}
+.skill-bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.4,0,.2,1)}
+.skill-bar-fill.animated{transform:scaleX(1)}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:2rem}
+.contact-item{background:var(--surface);border:1px solid var(--border);padding:1.25rem;text-decoration:none;transition:all .2s;display:block}
+.contact-item:hover{border-color:var(--accent);transform:translateY(-2px)}
+.contact-icon{font-size:1.3rem;margin-bottom:.5rem}
+.contact-label{font-family:var(--mono);font-size:.65rem;color:var(--muted);letter-spacing:.1em;margin-bottom:.2rem}
+.contact-val{font-size:.85rem;color:var(--accent2)}
+
+/* FOOTER */
+footer{text-align:center;padding:2rem;border-top:1px solid var(--border);font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+footer span{color:var(--accent)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* DIVIDER */
+.sec-divider{max-width:1100px;margin:0 auto;padding:0 2rem}
+.sec-divider hr{border:none;border-top:1px solid var(--border)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  #hero{flex-direction:column;padding-top:6rem;min-height:auto;padding-bottom:3rem}
+  .hero-visual{display:none}
+  .hero-stats{gap:1.5rem}
+  .htb-grid{grid-template-columns:repeat(3,1fr)}
+  .demo-tab{padding:.75rem .8rem;font-size:.68rem}
+}
+</style>
 </head>
-<body class="antialiased">
+<body>
 
-    <header class="bg-slate-900/70 backdrop-blur-md sticky top-0 z-50 border-b border-slate-800">
-        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="text-2xl font-bold text-white tracking-wider">Ravindu Mahel Rathnayaka</div>
-            <div class="hidden md:flex space-x-8" id="nav-links">
-                <a href="#expertise" class="text-slate-400 hover:text-emerald-400 transition-colors duration-300">Expertise</a>
-                <a href="#case-studies" class="text-slate-400 hover:text-emerald-400 transition-colors duration-300">Case Studies</a>
-                <a href="#interactive-demos" class="text-slate-400 hover:text-emerald-400 transition-colors duration-300">Interactive Demos</a>
-                <a href="#insights" class="text-slate-400 hover:text-emerald-400 transition-colors duration-300">Insights</a>
-                <a href="#achievements" class="text-slate-400 hover:text-emerald-400 transition-colors duration-300">Achievements</a>
-                <a href="#projects" class="text-slate-400 hover:text-emerald-400 transition-colors duration-300">Projects</a>
-            </div>
-        </nav>
-    </header>
+<canvas id="bg-canvas"></canvas>
 
-    <main class="container mx-auto px-6">
-        <section id="hero" class="text-center py-24 md:py-32">
-            <h1 class="text-4xl md:text-6xl font-bold text-white mb-4 leading-tight">Cyber Security Engineer & <br /> Penetration Tester</h1>
-            <p class="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto">
-                A results-oriented Cyber Security Professional with extensive hands-on experience in penetration testing, vulnerability assessments, and threat detection.
-            </p>
-        </section>
+<!-- NAV -->
+<nav>
+  <div class="nav-brand"><span>~/</span>arkhamknight47</div>
+  <ul class="nav-links">
+    <li><a href="#expertise">skills</a></li>
+    <li><a href="#experience">exp</a></li>
+    <li><a href="#research">research</a></li>
+    <li><a href="#demos">demos</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+  <div class="nav-status"><div class="pulse"></div>available for engagements</div>
+</nav>
 
-        <section id="expertise" class="animated-section">
-            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-emerald-400 tracking-wide">Areas of Expertise</h2>
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Expertise cards will be injected here by JavaScript -->
-            </div>
-        </section>
+<!-- HERO -->
+<section id="hero" style="position:relative;z-index:1">
+  <div class="hero-content">
+    <div class="hero-eyebrow">offensive security engineer</div>
+    <h1 class="hero-name">Ravindu<br><span class="highlight">Mahel</span></h1>
+    <div class="hero-title" id="typed-title"></div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num" data-count="5">0</span>
+        <span class="stat-label">years in offensive security</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" data-count="20">0</span>
+        <span class="stat-label">penetration tests delivered</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" data-count="1">0</span>
+        <span class="stat-label">CVE published</span>
+      </div>
+    </div>
+    <div class="htb-badge">
+      <span class="htb-rank">HTB ArkhamKnight47 &nbsp;·&nbsp; CPTS <span class="htb-val">✓</span> &nbsp;·&nbsp; Mythical rank <span class="htb-val">✓</span> &nbsp;·&nbsp; #1 Sri Lanka</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#demos" class="btn-primary">[ run demos ]</a>
+      <a href="https://github.com/RavinduRathnayaka" target="_blank" class="btn-ghost">github ↗</a>
+      <a href="https://profile.hackthebox.com/profile/019c773d-ffbe-7237-918b-a4ce797a78e5" target="_blank" class="btn-ghost">htb profile ↗</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="terminal-box">
+      <div class="terminal-bar">
+        <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+        <span class="terminal-title">arkhamknight47@kali:~</span>
+      </div>
+      <div class="t-line"><span class="path">┌──(</span><span class="cmd">arkhamknight47</span><span class="path">㉿kali)-[~]</span></div>
+      <div class="t-line"><span class="path">└─$</span> <span class="cmd">whoami</span></div>
+      <div class="t-line"><span class="ok">penetration_tester | red_teamer</span></div>
+      <div class="t-line">&nbsp;</div>
+      <div class="t-line"><span class="path">└─$</span> <span class="cmd">cat certs.txt</span></div>
+      <div class="t-line"><span class="val">CPTS</span> <span class="ok">✓ verified</span></div>
+      <div class="t-line"><span class="val">SC-200 | AZ-500</span> <span class="ok">✓</span></div>
+      <div class="t-line"><span class="val">CCTH | CCTA</span> <span class="ok">✓</span></div>
+      <div class="t-line">&nbsp;</div>
+      <div class="t-line"><span class="path">└─$</span> <span class="cmd">cat cve_list.txt</span></div>
+      <div class="t-line"><span class="err">CVE-2025-55182</span> Next.js RCE</div>
+      <div class="t-line"><span class="val">CVSS 9.1 · PoC published</span></div>
+      <div class="t-line">&nbsp;</div>
+      <div class="t-line"><span class="path">└─$</span> <span class="t-cursor"></span></div>
+    </div>
+  </div>
+</section>
 
-        <div id="case-studies">
-            <section id="case-study-fintech" class="animated-section">
-                 <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-emerald-400 tracking-wide">Case Study: FinTech VA</h2>
-                 <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-6 md:p-8 grid md:grid-cols-2 gap-8 items-center">
-                    <div>
-                        <h3 class="text-2xl font-bold mb-4 text-white">Web Application Vulnerability Assessment</h3>
-                        <p class="text-slate-400 mb-4">Conducted a thorough vulnerability assessment to identify and remediate security flaws in a mission-critical financial application.</p>
-                        <h4 class="font-semibold text-lg mb-2 text-emerald-400">Key Findings:</h4>
-                        <ul class="list-disc list-inside text-slate-400 space-y-1 pl-2">
-                            <li>Identified multiple endpoints vulnerable to Cross-Site Request Forgery (CSRF).</li>
-                            <li>Discovered missing critical security headers, increasing exposure to clickjacking.</li>
-                            <li>Found outdated jQuery libraries with publicly known vulnerabilities.</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h4 class="font-semibold text-lg mb-4 text-center text-white">Vulnerability Severity Breakdown</h4>
-                        <div class="chart-container bg-slate-900/30 p-4 rounded-lg border border-slate-700">
-                            <canvas id="fintechChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <!-- Other case studies will be injected here -->
+<div class="sec-divider"><hr></div>
+
+<!-- EXPERTISE -->
+<section id="expertise" class="section reveal">
+  <div class="section-tag">// 01 — technical expertise</div>
+  <h2 class="section-title">Skill Matrix</h2>
+  <p class="section-sub">5+ years spanning the full offensive lifecycle — from initial access to domain compromise.</p>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🎯</div>
+      <div class="skill-name">Penetration Testing</div>
+      <p style="font-size:.83rem;color:var(--muted);margin-bottom:.5rem">Web apps, APIs, network infrastructure, Active Directory, red teaming.</p>
+      <div class="skill-tags">
+        <span class="tag">Burp Suite Pro</span><span class="tag">Metasploit</span><span class="tag">Nmap</span><span class="tag">ffuf</span><span class="tag">BloodHound</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔍</div>
+      <div class="skill-name">Vulnerability Research</div>
+      <p style="font-size:.83rem;color:var(--muted);margin-bottom:.5rem">Prototype pollution, RCE chains, SSRF, IDOR, privilege escalation, CVE authoring.</p>
+      <div class="skill-tags">
+        <span class="tag">SQLi</span><span class="tag">XSS/CSRF</span><span class="tag">SSRF</span><span class="tag red">IDOR</span><span class="tag red">Prototype Pollution</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🧠</div>
+      <div class="skill-name">Active Directory</div>
+      <p style="font-size:.83rem;color:var(--muted);margin-bottom:.5rem">AD enumeration, Kerberoasting, Pass-the-Hash, GMSA abuse, domain compromise.</p>
+      <div class="skill-tags">
+        <span class="tag">BloodHound</span><span class="tag">evil-winrm</span><span class="tag red">Kerberoasting</span><span class="tag red">DCSync</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🛡️</div>
+      <div class="skill-name">Security Operations</div>
+      <p style="font-size:.83rem;color:var(--muted);margin-bottom:.5rem">SIEM tuning, threat hunting, KQL detection rules, XDR incident response.</p>
+      <div class="skill-tags">
+        <span class="tag blue">Sentinel</span><span class="tag blue">CrowdStrike</span><span class="tag blue">QRadar</span><span class="tag blue">Wazuh</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">☁️</div>
+      <div class="skill-name">Cloud Security</div>
+      <p style="font-size:.83rem;color:var(--muted);margin-bottom:.5rem">Azure security engineering, Defender XDR, Intune, Terraform IaC, Checkmarx SAST.</p>
+      <div class="skill-tags">
+        <span class="tag blue">Azure</span><span class="tag blue">Defender XDR</span><span class="tag blue">Terraform</span><span class="tag blue">KQL</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-name">Tooling & Automation</div>
+      <p style="font-size:.83rem;color:var(--muted);margin-bottom:.5rem">Python exploit development, PowerShell IR automation, Logic Apps playbooks, RL frameworks.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span><span class="tag">PowerShell</span><span class="tag">Bash</span><span class="tag">TensorFlow</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:2.5rem">
+    <p style="font-family:var(--mono);font-size:.7rem;color:var(--muted);letter-spacing:.1em;margin-bottom:1.25rem">// proficiency levels</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem">
+      <div>
+        <div class="skill-bar-group"><div class="skill-bar-header"><span class="skill-bar-name">Web App Pentesting</span><span class="skill-bar-pct">95%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" style="--w:.95" data-pct="0.95"></div></div></div>
+        <div class="skill-bar-group"><div class="skill-bar-header"><span class="skill-bar-name">Network Pentesting</span><span class="skill-bar-pct">88%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-pct="0.88"></div></div></div>
+        <div class="skill-bar-group"><div class="skill-bar-header"><span class="skill-bar-name">Active Directory Attacks</span><span class="skill-bar-pct">85%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-pct="0.85"></div></div></div>
+      </div>
+      <div>
+        <div class="skill-bar-group"><div class="skill-bar-header"><span class="skill-bar-name">Vulnerability Research</span><span class="skill-bar-pct">90%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-pct="0.90"></div></div></div>
+        <div class="skill-bar-group"><div class="skill-bar-header"><span class="skill-bar-name">SIEM / Threat Hunting</span><span class="skill-bar-pct">80%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-pct="0.80"></div></div></div>
+        <div class="skill-bar-group"><div class="skill-bar-header"><span class="skill-bar-name">Exploit Development</span><span class="skill-bar-pct">82%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-pct="0.82"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sec-divider"><hr></div>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section reveal">
+  <div class="section-tag">// 02 — professional experience</div>
+  <h2 class="section-title">Attack Surface of My Career</h2>
+  <p class="section-sub">Offensive and defensive roles across MSPs, consultancies and independent engagements.</p>
+
+  <div class="exp-timeline">
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <div class="exp-period">JAN 2026 — PRESENT</div>
+      <div class="exp-role">Security Engineer</div>
+      <div class="exp-company">Australian MSP · Remote, Sri Lanka</div>
+      <ul class="exp-bullets">
+        <li>Internal pentests across network, web, and endpoint layers — critical findings escalated with PoC</li>
+        <li>Microsoft Sentinel primary operator — authored KQL detection rules, threat hunts, alert tuning</li>
+        <li>Managed Defender XDR across endpoint, identity, and cloud workloads; multi-stage incident response</li>
+        <li>Integrated Checkmarx SAST into CI/CD; triage at code-review stage with developer remediation guidance</li>
+        <li>Built Logic Apps automation for alert enrichment and IR playbook triggers in Sentinel & Defender XDR</li>
+        <li>Provisioned Azure security infra via Terraform; Python/PowerShell tooling for IR and reporting</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-dot" style="background:var(--accent2);box-shadow:0 0 10px rgba(0,196,255,.5)"></div>
+      <div class="exp-period">NOV 2024 — JAN 2026</div>
+      <div class="exp-role">Cyber Security Consultant / Penetration Tester</div>
+      <div class="exp-company">NZ-based Security Consultancy · Remote</div>
+      <ul class="exp-bullets">
+        <li>Web app and infrastructure pentests — CVSS v3-scored reports with PoC exploits and remediation roadmaps</li>
+        <li>Deployed and tuned Wazuh SIEM — IOC/IOA correlation against MITRE ATT&CK; surfaced detection gaps</li>
+        <li>Binary analysis and reverse engineering with IDA Pro on proprietary software components</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-dot" style="background:var(--accent2);box-shadow:0 0 10px rgba(0,196,255,.5)"></div>
+      <div class="exp-period">JUN 2024 — APR 2025</div>
+      <div class="exp-role">Cyber Security Engineer</div>
+      <div class="exp-company">Norwegian MSP · Colombo, Sri Lanka</div>
+      <ul class="exp-bullets">
+        <li>Internal and external pentests — Burp Suite, Metasploit, Acunetix across network and web layers</li>
+        <li>CrowdStrike, Sophos, Cybereason EDR — IOC/IOA threat hunting; adversary-aware evasion insights</li>
+        <li>Incident triage with MITRE ATT&CK correlation; post-incident remediation documentation</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-dot" style="background:var(--muted);box-shadow:none"></div>
+      <div class="exp-period">JAN 2024 — JUN 2024</div>
+      <div class="exp-role">Cyber Security Analyst (L1 SOC)</div>
+      <div class="exp-company">Security Operations Centre · Colombo, Sri Lanka</div>
+      <ul class="exp-bullets">
+        <li>Monitored FortiSIEM, IBM QRadar, Wazuh — developed offensive-informed understanding of detection blind spots</li>
+        <li>IOC/IOA threat hunting aligned to MITRE ATT&CK; managed security tickets and IR workflows</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-dot" style="background:var(--warn);box-shadow:0 0 10px rgba(255,214,10,.4)"></div>
+      <div class="exp-period">2022 — PRESENT</div>
+      <div class="exp-role">Freelance Penetration Tester</div>
+      <div class="exp-company">Independent · Remote (fintech, SaaS, e-commerce)</div>
+      <ul class="exp-bullets">
+        <li>20+ black-box and grey-box engagements — CVSS v3 scoring, PoC exploits, executive + technical reports</li>
+        <li>Critical prototype pollution → Lodash command injection → RCE (CVSS 9.1); remediated within 14 days</li>
+        <li>Full-scope red team guided by Unified Kill Chain — phishing, AitM MFA bypass, WordPress enumeration</li>
+        <li>HackerOne bug bounty — SSRF, IDOR, authentication bypass, API rate-limiting (ongoing)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="sec-divider"><hr></div>
+
+<!-- CVE RESEARCH -->
+<section id="research" class="section reveal">
+  <div class="section-tag">// 03 — security research</div>
+  <h2 class="section-title">CVE & Research</h2>
+  <p class="section-sub">Original vulnerability research with published proof-of-concept code.</p>
+
+  <div class="cve-card">
+    <div class="cve-id">CVE-2025-55182</div>
+    <div class="cve-title">Next.js React Server Components — Unauthenticated RCE via Prototype Pollution</div>
+    <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:1rem">
+      <span class="cve-score">CVSS 9.1 · CRITICAL</span>
+      <span class="tag red">RCE</span>
+      <span class="tag red">Prototype Pollution</span>
+      <span class="tag">Next.js</span>
+    </div>
+    <div class="cvss-bar"><div class="cvss-fill" id="cvss-bar" style="width:0%"></div></div>
+    <p style="font-size:.82rem;color:var(--muted);margin:.75rem 0 1rem">Python PoC exploiting prototype pollution in Next.js React Server Components. Unauthenticated arbitrary RCE via <code style="color:var(--warn);background:rgba(255,214,10,.07);padding:.1rem .3rem">__proto__:then</code> payload injection triggering <code style="color:var(--warn);background:rgba(255,214,10,.07);padding:.1rem .3rem">child_process.execSync</code>. Custom interactive CLI with payload injection and output parsing.</p>
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap">
+      <a href="https://github.com/RavinduRathnayaka/CVE-2025-55182-PoC" target="_blank" class="github-link">⭐ 4 · 🍴 2 &nbsp; github.com/RavinduRathnayaka/CVE-2025-55182-PoC ↗</a>
+    </div>
+  </div>
+
+  <!-- HTB -->
+  <div style="margin-top:2rem">
+    <p style="font-family:var(--mono);font-size:.7rem;color:var(--muted);letter-spacing:.1em;margin-bottom:1.25rem">// hack the box · ArkhamKnight47</p>
+    <div class="htb-grid">
+      <div class="htb-stat"><span class="htb-stat-val">#1</span><div class="htb-stat-label">Sri Lanka ranking</div></div>
+      <div class="htb-stat"><span class="htb-stat-val">CPTS</span><div class="htb-stat-label">verified Jun 2026</div></div>
+      <div class="htb-stat"><span class="htb-stat-val">Mythic</span><div class="htb-stat-label">Pro Lab rank</div></div>
+    </div>
+    <a href="https://profile.hackthebox.com/profile/019c773d-ffbe-7237-918b-a4ce797a78e5" target="_blank" class="htb-profile-link">view HTB profile ↗</a>
+  </div>
+
+  <!-- HTB Write-up -->
+  <div style="background:var(--bg2);border:1px solid var(--border);padding:2rem;margin-top:2rem">
+    <p style="font-family:var(--mono);font-size:.7rem;color:var(--accent2);letter-spacing:.1em;margin-bottom:.75rem">// ctf write-up — HTB: Haze (Windows / Hard)</p>
+    <h3 style="font-size:1rem;font-weight:600;color:var(--text);margin-bottom:1.25rem">Multi-stage Windows AD compromise via Splunk path traversal → PrintSpooler SYSTEM</h3>
+    <div style="display:grid;gap:.75rem">
+      <div style="display:flex;gap:1rem;align-items:flex-start">
+        <span style="font-family:var(--mono);font-size:.65rem;background:rgba(255,61,92,.12);color:var(--red);padding:.2rem .55rem;white-space:nowrap">01 INITIAL</span>
+        <div><p style="font-size:.82rem;color:var(--muted)"><strong style="color:var(--text)">CVE-2024-36991 (Splunk path traversal)</strong> — read config files, extract encrypted LDAP password</p></div>
+      </div>
+      <div style="display:flex;gap:1rem;align-items:flex-start">
+        <span style="font-family:var(--mono);font-size:.65rem;background:rgba(255,214,10,.08);color:var(--warn);padding:.2rem .55rem;white-space:nowrap">02 LATERAL</span>
+        <div><p style="font-size:.82rem;color:var(--muted)"><strong style="color:var(--text)">WinRM + GMSA abuse</strong> — decrypt creds → WinRM access → abuse Group Managed Service Account permissions</p></div>
+      </div>
+      <div style="display:flex;gap:1rem;align-items:flex-start">
+        <span style="font-family:var(--mono);font-size:.65rem;background:rgba(0,255,136,.07);color:var(--accent);padding:.2rem .55rem;white-space:nowrap">03 PRIVESC</span>
+        <div><p style="font-size:.82rem;color:var(--muted)"><strong style="color:var(--text)">Malicious Splunk app + PrintSpooler</strong> — reverse shell via app upload, SYSTEM via PrintSpooler exploit</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sec-divider"><hr></div>
+
+<!-- INTERACTIVE DEMOS -->
+<section id="demos" class="section reveal">
+  <div class="section-tag">// 04 — interactive security demos</div>
+  <h2 class="section-title">Live Attack Simulations</h2>
+  <p class="section-sub">Safe, sandboxed demonstrations of real attack techniques — educational purposes only.</p>
+
+  <div class="demo-container">
+    <div class="demo-tabs">
+      <button class="demo-tab active" data-tab="sqli">SQL Injection</button>
+      <button class="demo-tab" data-tab="pt">Path Traversal</button>
+      <button class="demo-tab" data-tab="findings">Pentest Findings</button>
+      <button class="demo-tab" data-tab="killchain">Kill Chain</button>
+    </div>
+
+    <!-- SQL INJECTION -->
+    <div class="demo-pane active" id="tab-sqli">
+      <p style="font-family:var(--mono);font-size:.7rem;color:var(--accent2);margin-bottom:.5rem">// simulating SQL injection against a mock user database</p>
+      <p style="font-size:.83rem;color:var(--muted);margin-bottom:1.25rem">Toggle between <strong style="color:var(--red)">vulnerable</strong> (direct string concatenation) and <strong style="color:var(--accent)">safe</strong> (parameterized query) modes. Try payloads like <code style="color:var(--warn);background:rgba(255,214,10,.07);padding:.1rem .3rem">' OR '1'='1</code> or <code style="color:var(--warn);background:rgba(255,214,10,.07);padding:.1rem .3rem">admin' --</code></p>
+
+      <div class="mode-switch">
+        <button class="mode-btn vuln active" id="sql-vuln-btn">VULNERABLE MODE</button>
+        <button class="mode-btn safe" id="sql-safe-btn">SAFE MODE (parameterized)</button>
+        <span class="mode-badge vuln" id="sql-mode-badge">EXPLOITABLE</span>
+      </div>
+
+      <div class="term-input-row">
+        <span class="term-prompt">mysql&gt; SELECT * FROM users WHERE username = '</span>
+        <input class="term-input" id="sql-input" type="text" placeholder="enter username..." value="admin">
+        <span style="font-family:var(--mono);font-size:.8rem;color:var(--muted)">';</span>
+      </div>
+
+      <div class="query-preview" id="sql-query-preview">SELECT * FROM users WHERE username = 'admin';</div>
+
+      <div style="display:flex;gap:.5rem;margin:.5rem 0">
+        <button class="term-btn run" id="sql-run-btn">[ EXECUTE ]</button>
+        <button class="term-btn clear" id="sql-clear-btn">clear</button>
+        <button class="term-btn clear" onclick="document.getElementById('sql-input').value=&quot;' OR '1'='1&quot;;document.getElementById('sql-input').dispatchEvent(new Event('input'))">try: ' OR '1'='1</button>
+        <button class="term-btn clear" onclick="document.getElementById('sql-input').value=&quot;admin' --&quot;;document.getElementById('sql-input').dispatchEvent(new Event('input'))">try: admin'--</button>
+        <button class="term-btn clear" onclick="document.getElementById('sql-input').value=&quot;' UNION SELECT 1,username,password FROM users--&quot;;document.getElementById('sql-input').dispatchEvent(new Event('input'))">try: UNION</button>
+      </div>
+
+      <div class="term-output" id="sql-output"><span class="out-dim">// output will appear here</span></div>
+
+      <div style="margin-top:1.25rem;padding:1rem;background:var(--surface);border:1px solid var(--border)">
+        <p style="font-family:var(--mono);font-size:.65rem;color:var(--muted);letter-spacing:.1em;margin-bottom:.5rem">// remediation</p>
+        <p style="font-size:.8rem;color:var(--text)">Use <strong style="color:var(--accent)">parameterized queries / prepared statements</strong> — user input is always treated as data, never as SQL syntax. Never concatenate untrusted input into query strings. Apply <strong style="color:var(--accent)">least-privilege</strong> DB accounts and enable WAF rules for SQLi patterns (OWASP A03:2021).</p>
+      </div>
+    </div>
+
+    <!-- PATH TRAVERSAL -->
+    <div class="demo-pane" id="tab-pt">
+      <p style="font-family:var(--mono);font-size:.7rem;color:var(--accent2);margin-bottom:.5rem">// simulating path traversal (directory traversal) attacks</p>
+      <p style="font-size:.83rem;color:var(--muted);margin-bottom:1.25rem">Path traversal lets attackers read arbitrary files on the server. Try payloads like <code style="color:var(--warn);background:rgba(255,214,10,.07);padding:.1rem .3rem">../../etc/passwd</code> or <code style="color:var(--warn);background:rgba(255,214,10,.07);padding:.1rem .3rem">../../../../windows/win.ini</code> — toggle mode to see how sanitization stops this.</p>
+
+      <div class="mode-switch">
+        <button class="mode-btn vuln active" id="pt-vuln-btn">VULNERABLE MODE</button>
+        <button class="mode-btn safe" id="pt-safe-btn">SAFE MODE (sanitized)</button>
+        <span class="mode-badge vuln" id="pt-mode-badge">EXPLOITABLE</span>
+      </div>
+
+      <div class="term-input-row">
+        <span class="term-prompt">GET /files?name=</span>
+        <input class="term-input" id="pt-input" type="text" placeholder="filename..." value="report.pdf">
+      </div>
+
+      <div class="query-preview" id="pt-query-preview">GET /files?name=report.pdf<br>Server reads: /var/www/files/report.pdf</div>
+
+      <div style="display:flex;gap:.5rem;margin:.5rem 0;flex-wrap:wrap">
+        <button class="term-btn run" id="pt-run-btn">[ FETCH FILE ]</button>
+        <button class="term-btn clear" onclick="document.getElementById('pt-input').value='../../etc/passwd';document.getElementById('pt-input').dispatchEvent(new Event('input'))">try: ../../etc/passwd</button>
+        <button class="term-btn clear" onclick="document.getElementById('pt-input').value='../../../etc/shadow';document.getElementById('pt-input').dispatchEvent(new Event('input'))">try: ../../../etc/shadow</button>
+        <button class="term-btn clear" onclick="document.getElementById('pt-input').value='..%2F..%2Fetc%2Fpasswd';document.getElementById('pt-input').dispatchEvent(new Event('input'))">try: URL-encoded</button>
+        <button class="term-btn clear" onclick="document.getElementById('pt-input').value='....//....//etc/passwd';document.getElementById('pt-input').dispatchEvent(new Event('input'))">try: nested bypass</button>
+      </div>
+
+      <div class="term-output" id="pt-output"><span class="out-dim">// output will appear here</span></div>
+
+      <div style="margin-top:1.25rem;padding:1rem;background:var(--surface);border:1px solid var(--border)">
+        <p style="font-family:var(--mono);font-size:.65rem;color:var(--muted);letter-spacing:.1em;margin-bottom:.5rem">// remediation</p>
+        <p style="font-size:.8rem;color:var(--text)"><strong style="color:var(--accent)">Canonicalize paths</strong> before validation — resolve <code style="color:var(--warn)">realpath()</code> then confirm the result starts with the intended base directory. <strong style="color:var(--accent)">Whitelist filenames</strong> rather than blacklisting traversal strings. Avoid exposing raw filesystem paths in user-facing parameters. (OWASP A01:2021)</p>
+      </div>
+    </div>
+
+    <!-- FINDINGS -->
+    <div class="demo-pane" id="tab-findings">
+      <p style="font-family:var(--mono);font-size:.7rem;color:var(--accent2);margin-bottom:.5rem">// sample pentest findings — anonymized real-engagement data</p>
+
+      <div style="display:flex;gap:.75rem;margin-bottom:1rem;flex-wrap:wrap">
+        <button class="term-btn clear filter-btn active" data-filter="all">All</button>
+        <button class="term-btn clear filter-btn" data-filter="crit">Critical</button>
+        <button class="term-btn clear filter-btn" data-filter="high">High</button>
+        <button class="term-btn clear filter-btn" data-filter="med">Medium</button>
+      </div>
+
+      <table class="findings-table" id="findings-table">
+        <thead>
+          <tr><th>Vulnerability</th><th>Severity</th><th>CVSS</th><th>Category</th><th>Status</th></tr>
+        </thead>
+        <tbody id="findings-body"></tbody>
+      </table>
+    </div>
+
+    <!-- KILL CHAIN -->
+    <div class="demo-pane" id="tab-killchain">
+      <p style="font-family:var(--mono);font-size:.7rem;color:var(--accent2);margin-bottom:.75rem">// unified kill chain simulation — click each phase to run</p>
+      <p style="font-size:.83rem;color:var(--muted);margin-bottom:1.25rem">Step through a simulated red team engagement based on the Unified Kill Chain framework. Each phase shows representative tooling and output.</p>
+      <button class="term-btn run" id="kc-run-all" style="margin-bottom:1rem">[ RUN FULL CHAIN ]</button>
+      <div class="pt-steps" id="kc-steps"></div>
+    </div>
+  </div>
+</section>
+
+<div class="sec-divider"><hr></div>
+
+<!-- PROJECTS -->
+<section id="projects" class="section reveal">
+  <div class="section-tag">// 05 — projects</div>
+  <h2 class="section-title">Security Research & Projects</h2>
+  <p class="section-sub">Open-source tools, frameworks, and security assessment portfolios.</p>
+
+  <div class="proj-grid">
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-name">CVE-2025-55182 PoC</div>
+        <a href="https://github.com/RavinduRathnayaka/CVE-2025-55182-PoC" target="_blank" class="proj-link">github ↗</a>
+      </div>
+      <p class="proj-desc">Next.js React Server Components RCE via prototype pollution. Python PoC with interactive CLI, <code style="color:var(--warn)">__proto__:then</code> payload injection, unauthenticated shell. ⭐ 4 · 🍴 2</p>
+      <div class="proj-tags"><span class="tag red">CVE</span><span class="tag red">RCE</span><span class="tag">Python</span><span class="tag">Next.js</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-name">Javelin — Autonomous Pentest</div>
+        <a href="https://github.com/RavinduRathnayaka" target="_blank" class="proj-link">github ↗</a>
+      </div>
+      <p class="proj-desc">Deep reinforcement learning-driven exploitation framework. Autonomously enumerates, fingerprints, and exploits target networks; refines attack strategies from prior outcomes.</p>
+      <div class="proj-tags"><span class="tag">TensorFlow</span><span class="tag">Nmap</span><span class="tag">Metasploit</span><span class="tag blue">RL</span></div>
+    </div>
+    <div class="proj-card">
+      <div class="proj-top">
+        <div class="proj-name">Assessment Portfolio</div>
+        <a href="https://github.com/RavinduRathnayaka/security-assessment-portfolio" target="_blank" class="proj-link">github ↗</a>
+      </div>
+      <p class="proj-desc">Three redacted professional reports: full-scope red team (UKC), advanced web app + API PT (prototype pollution, command injection, XSS), baseline VA (CSRF, session, transport).</p>
+      <div class="proj-tags"><span class="tag">Red Team</span><span class="tag">Web App PT</span><span class="tag">VA Report</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="sec-divider"><hr></div>
+
+<!-- CERTS & EDUCATION -->
+<section id="certs" class="section reveal">
+  <div class="section-tag">// 06 — certifications & education</div>
+  <h2 class="section-title">Credentials</h2>
+
+  <div class="cert-grid" style="margin-bottom:2rem">
+    <div class="cert-card featured">
+      <div class="cert-label">★ FLAGSHIP</div>
+      <div class="cert-name">CPTS — Certified Penetration Testing Specialist</div>
+      <div class="cert-issuer">Hack The Box · Hands-on exam · Jun 2026 · Verified</div>
+    </div>
+    <div class="cert-card featured">
+      <div class="cert-label">★ MICROSOFT</div>
+      <div class="cert-name">SC-200 Security Operations Analyst</div>
+      <div class="cert-issuer">Microsoft</div>
+    </div>
+    <div class="cert-card featured">
+      <div class="cert-label">★ MICROSOFT</div>
+      <div class="cert-name">AZ-500 Azure Security Engineer Associate</div>
+      <div class="cert-issuer">Microsoft</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-label">CYBEREASON</div>
+      <div class="cert-name">CCTH — Certified Threat Hunter</div>
+      <div class="cert-issuer">Cybereason</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-label">CYBEREASON</div>
+      <div class="cert-name">CCTA — Certified Threat Analyst</div>
+      <div class="cert-issuer">Cybereason</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-label">EC-COUNCIL</div>
+      <div class="cert-name">EHE · NDE · DFE Foundational</div>
+      <div class="cert-issuer">Ethical Hacking · Network Defense · Digital Forensics</div>
+    </div>
+  </div>
+
+  <div style="background:var(--surface);border:1px solid var(--border);padding:1.5rem">
+    <div class="cert-label">BSc (HONS) COMPUTER SECURITY — 2:1 UPPER DIVISION</div>
+    <div class="cert-name" style="font-size:1rem;margin-top:.3rem">University of Plymouth, United Kingdom</div>
+    <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem">
+      <span class="tag blue">Network Security</span><span class="tag blue">Ethical Hacking</span><span class="tag blue">Digital Forensics</span><span class="tag blue">Secure Software Dev</span><span class="tag blue">Cryptography</span>
+    </div>
+  </div>
+</section>
+
+<div class="sec-divider"><hr></div>
+
+<!-- CONTACT -->
+<section id="contact" class="section reveal">
+  <div class="section-tag">// 07 — contact</div>
+  <h2 class="section-title">Let's Work Together</h2>
+  <p class="section-sub">Available for penetration testing engagements, red team ops, security reviews, and consulting.</p>
+
+  <div class="contact-grid">
+    <a href="mailto:ravindumahelrathnayaka@gmail.com" class="contact-item">
+      <div class="contact-icon">✉</div>
+      <div class="contact-label">email</div>
+      <div class="contact-val">ravindumahelrathnayaka@gmail.com</div>
+    </a>
+    <a href="https://linkedin.com/in/r-m-r-m-l-rathnayaka" target="_blank" class="contact-item">
+      <div class="contact-icon">in</div>
+      <div class="contact-label">linkedin</div>
+      <div class="contact-val">r-m-r-m-l-rathnayaka</div>
+    </a>
+    <a href="https://github.com/RavinduRathnayaka" target="_blank" class="contact-item">
+      <div class="contact-icon">⌨</div>
+      <div class="contact-label">github</div>
+      <div class="contact-val">RavinduRathnayaka</div>
+    </a>
+    <a href="https://profile.hackthebox.com/profile/019c773d-ffbe-7237-918b-a4ce797a78e5" target="_blank" class="contact-item">
+      <div class="contact-icon">⬡</div>
+      <div class="contact-label">hack the box</div>
+      <div class="contact-val">ArkhamKnight47</div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span>Ravindu Mahel Rathnayaka</span> · CPTS · Offensive Security Engineer · Sri Lanka<br>
+  <span style="opacity:.4;font-size:.65rem">built for github.io · replace index.html in your portfolio repo</span>
+</footer>
+
+<script>
+// ====== PARTICLE CANVAS ======
+(function(){
+  const c=document.getElementById('bg-canvas');
+  const ctx=c.getContext('2d');
+  let W,H,particles=[];
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight}
+  resize();window.addEventListener('resize',resize);
+  class Particle{
+    constructor(){this.reset()}
+    reset(){this.x=Math.random()*W;this.y=Math.random()*H;this.vx=(Math.random()-.5)*.4;this.vy=(Math.random()-.5)*.4;this.a=Math.random()*.5+.1;this.r=Math.random()*1.5+.5;this.c=Math.random()<.5?'0,255,136':'0,196,255'}
+    update(){this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>W||this.y<0||this.y>H)this.reset()}
+    draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle=`rgba(${this.c},${this.a})`;ctx.fill()}
+  }
+  for(let i=0;i<80;i++)particles.push(new Particle());
+  function connectParticles(){
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<120){ctx.strokeStyle=`rgba(0,255,136,${.08*(1-d/120)})`;ctx.lineWidth=.5;ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.stroke()}
+      }
+    }
+  }
+  function loop(){ctx.clearRect(0,0,W,H);particles.forEach(p=>{p.update();p.draw()});connectParticles();requestAnimationFrame(loop)}
+  loop();
+})();
+
+// ====== TYPED TITLE ======
+(function(){
+  const titles=['Penetration Tester','Red Teamer','Offensive Security Engineer','CVE Researcher','Web App Hacker','AD Attack Specialist'];
+  let ti=0,ci=0,del=false;
+  const el=document.getElementById('typed-title');
+  function type(){
+    const t=titles[ti];
+    if(!del){
+      ci++;
+      el.textContent=t.slice(0,ci)+'█';
+      if(ci===t.length){del=true;setTimeout(type,1800);return}
+    }else{
+      ci--;
+      el.textContent=t.slice(0,ci)+'█';
+      if(ci===0){del=false;ti=(ti+1)%titles.length;setTimeout(type,300);return}
+    }
+    setTimeout(type,del?40:80);
+  }
+  type();
+})();
+
+// ====== COUNTER ANIMATION ======
+document.querySelectorAll('[data-count]').forEach(el=>{
+  const target=parseInt(el.dataset.count);
+  let start=0;
+  const step=()=>{start=Math.min(start+1,target);el.textContent=start+(target>=5?'+':'');if(start<target)requestAnimationFrame(step)};
+  setTimeout(step,500);
+});
+
+// ====== SCROLL REVEAL ======
+const revealObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      // animate skill bars
+      e.target.querySelectorAll('.skill-bar-fill').forEach(b=>{
+        b.style.transform=`scaleX(${b.dataset.pct||1})`;
+        b.classList.add('animated');
+      });
+      revealObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+
+// also animate first section bars immediately
+setTimeout(()=>{
+  document.querySelectorAll('.skill-bar-fill').forEach(b=>{
+    b.style.transform=`scaleX(${b.dataset.pct||1})`;
+  });
+},800);
+
+// ====== CVSS BAR ======
+setTimeout(()=>{
+  const bar=document.getElementById('cvss-bar');
+  if(bar)bar.style.width='91%';
+},1000);
+
+// ====== DEMO TABS ======
+document.querySelectorAll('.demo-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.demo-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.demo-pane').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('tab-'+tab.dataset.tab).classList.add('active');
+  });
+});
+
+// ====== SQL INJECTION DEMO ======
+(function(){
+  const DB=[
+    {id:1,username:'admin',email:'admin@corp.internal',role:'administrator',password:'$2b$10$hashed...'},
+    {id:2,username:'alice',email:'alice@corp.internal',role:'user',password:'$2b$10$hashed...'},
+    {id:3,username:'bob',email:'bob@corp.internal',role:'user',password:'$2b$10$hashed...'},
+    {id:4,username:'svc_deploy',email:'deploy@corp.internal',role:'service',password:'$2b$10$hashed...'},
+  ];
+  let mode='vuln';
+  const inp=document.getElementById('sql-input');
+  const preview=document.getElementById('sql-query-preview');
+  const out=document.getElementById('sql-output');
+  const vulnBtn=document.getElementById('sql-vuln-btn');
+  const safeBtn=document.getElementById('sql-safe-btn');
+  const badge=document.getElementById('sql-mode-badge');
+
+  function updatePreview(){
+    const v=inp.value;
+    if(mode==='vuln'){
+      let q=`SELECT id,username,email,role FROM users WHERE username = '${v}';`;
+      const hi=v.replace(/(['";]|or|OR|UNION|union|--|\/\*)/g,m=>`<span class="injection-str">${m}</span>`);
+      preview.innerHTML=`SELECT id,username,email,role FROM users WHERE username = '${hi}';`;
+    }else{
+      preview.innerHTML=`SELECT id,username,email,role FROM users WHERE username = ?;\n<span class="out-dim">-- parameter: "${v}"</span>`;
+    }
+  }
+
+  inp.addEventListener('input',updatePreview);
+  updatePreview();
+
+  vulnBtn.addEventListener('click',()=>{
+    mode='vuln';
+    vulnBtn.classList.add('active');safeBtn.classList.remove('active');
+    badge.textContent='EXPLOITABLE';badge.className='mode-badge vuln';
+    updatePreview();out.innerHTML='<span class="out-dim">// output cleared</span>';
+  });
+  safeBtn.addEventListener('click',()=>{
+    mode='safe';
+    safeBtn.classList.add('active');vulnBtn.classList.remove('active');
+    badge.textContent='PROTECTED';badge.className='mode-badge safe';
+    updatePreview();out.innerHTML='<span class="out-dim">// output cleared</span>';
+  });
+
+  document.getElementById('sql-clear-btn').addEventListener('click',()=>{
+    out.innerHTML='<span class="out-dim">// output cleared</span>';
+    inp.value='';updatePreview();
+  });
+
+  document.getElementById('sql-run-btn').addEventListener('click',()=>{
+    const v=inp.value.trim();
+    const low=v.toLowerCase();
+    let html='';
+    if(mode==='vuln'){
+      // check various injection types
+      if(low.includes("' or '1'='1")||low.includes('" or "1"="1')){
+        html=`<span class="out-warn">⚠ SQL INJECTION SUCCESSFUL — authentication bypass</span>\n`;
+        html+=`<span class="out-err">→ Query manipulated: WHERE clause always evaluates TRUE</span>\n\n`;
+        html+=`<span class="out-ok">Result: ALL ${DB.length} rows returned</span>\n\n`;
+        DB.forEach(r=>{html+=`<span class="out-info">id=${r.id}</span> username=<span class="out-ok">${r.username}</span> email=${r.email} role=<span class="out-warn">${r.role}</span> password=${r.password}\n`});
+      }else if(low.includes('union')&&low.includes('select')){
+        html=`<span class="out-warn">⚠ UNION-BASED INJECTION DETECTED</span>\n`;
+        html+=`<span class="out-err">→ Attacker can enumerate additional columns / tables</span>\n\n`;
+        DB.forEach(r=>{html+=`<span class="out-info">id=${r.id}</span> username=<span class="out-ok">${r.username}</span> email=${r.email} role=<span class="out-warn">${r.role}</span> <span class="out-err">password=${r.password}</span>\n`});
+      }else if(low.includes("--")||low.includes("/*")){
+        // comment injection — try to match before the comment
+        const stripped=v.split(/(--|\/\*)/)[0].trim().replace(/'/g,'');
+        const match=DB.find(u=>u.username===stripped);
+        if(match){
+          html=`<span class="out-warn">⚠ COMMENT INJECTION — trailing query neutralized</span>\n`;
+          html+=`<span class="out-err">→ Input: '${v}' — comment stripped WHERE condition</span>\n\n`;
+          html+=`<span class="out-ok">Row matched via truncated query:</span>\n`;
+          html+=`id=${match.id} username=<span class="out-ok">${match.username}</span> role=<span class="out-warn">${match.role}</span>\n`;
+        }else{
+          html=`<span class="out-warn">⚠ COMMENT INJECTION attempted — no row matched base</span>\n`;
+          html+=`<span class="out-dim">The truncated query returned 0 rows. Try 'admin'--</span>`;
+        }
+      }else{
+        const match=DB.find(u=>u.username===v);
+        if(match){html=`<span class="out-ok">1 row found:</span>\nid=${match.id} username=<span class="out-ok">${match.username}</span> email=${match.email} role=${match.role}`;}
+        else{html=`<span class="out-dim">0 rows returned for username='${v}'</span>`;}
+      }
+    }else{
+      // safe mode — no injection possible
+      if(low.includes("' or")||low.includes('" or')||low.includes('union')||low.includes('--')||low.includes('/*')){
+        html=`<span class="out-ok">✓ INJECTION BLOCKED — parameterized query</span>\n`;
+        html+=`<span class="out-dim">→ Input treated as literal string, not SQL syntax</span>\n`;
+        html+=`<span class="out-dim">→ Searching for username = "${v}" (verbatim)</span>\n\n`;
+        html+=`<span class="out-dim">0 rows returned (no user with that exact name)</span>`;
+      }else{
+        const match=DB.find(u=>u.username===v);
+        if(match){html=`<span class="out-ok">1 row found (safe lookup):</span>\nid=${match.id} username=<span class="out-ok">${match.username}</span> email=${match.email} role=${match.role}`;}
+        else{html=`<span class="out-dim">0 rows returned for username="${v}"</span>`;}
+      }
+    }
+    out.innerHTML=html;
+  });
+})();
+
+// ====== PATH TRAVERSAL DEMO ======
+(function(){
+  const MOCK_FS={
+    '/var/www/files/report.pdf':'[binary PDF content] — Penetration Test Report Q1',
+    '/var/www/files/readme.txt':'Welcome to the file server. Place documents in /var/www/files/',
+    '/var/www/files/logo.png':'[binary PNG data]',
+    '/etc/passwd':'root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nsvc_web:x:1001:1001:Web Service:/home/svc_web:/bin/bash\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin',
+    '/etc/shadow':'root:$6$rounds=100000$hashed...:19000:0:99999:7:::\nsvc_web:$6$rounds=100000$hashed...:19000:0:99999:7:::',
+    '/etc/hosts':'127.0.0.1 localhost\n127.0.1.1 webserver\n10.10.0.1 internal-db.corp\n10.10.0.5 admin.corp',
+    '/etc/os-release':'NAME="Ubuntu"\nVERSION="22.04.3 LTS"\nID=ubuntu',
+    '/proc/version':'Linux version 5.15.0-91-generic (buildd@lcy02-amd64-053)',
+    '/windows/win.ini':'[fonts]\n[extensions]\n[mci extensions]\n[files]',
+    '/windows/system32/drivers/etc/hosts':'127.0.0.1 localhost\n::1 localhost',
+  };
+  const BASE='/var/www/files/';
+  let mode='vuln';
+  const inp=document.getElementById('pt-input');
+  const preview=document.getElementById('pt-query-preview');
+  const out=document.getElementById('pt-output');
+  const vulnBtn=document.getElementById('pt-vuln-btn');
+  const safeBtn=document.getElementById('pt-safe-btn');
+  const badge=document.getElementById('pt-mode-badge');
+
+  function resolvePath(name){
+    // URL decode
+    let decoded=decodeURIComponent(name.replace(/%2[Ff]/gi,'/').replace(/%2[Ee]/gi,'.').replace(/\.\.%2[Ff]/gi,'../').replace(/\.\.\//g,'../'));
+    // handle nested ..// bypass
+    decoded=decoded.replace(/\.\.+\//g,'../');
+    // resolve
+    let parts=(BASE+decoded).split('/').filter(Boolean);
+    let resolved=[];
+    for(const p of parts){if(p==='..')resolved.pop();else if(p!=='.')resolved.push(p);}
+    return '/'+resolved.join('/');
+  }
+
+  function sanitize(name){
+    // strip all traversal patterns
+    let s=name.replace(/\.\./g,'').replace(/[\\\/]/g,'').replace(/%2[EeFf]/gi,'');
+    return s;
+  }
+
+  function updatePreview(){
+    const v=inp.value;
+    const resolved=resolvePath(v);
+    if(mode==='vuln'){
+      preview.innerHTML=`GET /files?name=${v}\n<span class="out-${resolved.startsWith(BASE)?'dim':'err'}">Server reads: ${resolved}</span>`;
+    }else{
+      const safe=sanitize(v);
+      preview.innerHTML=`GET /files?name=${v}\n<span class="out-ok">Sanitized filename: "${safe}"</span>\n<span class="out-dim">Server reads: ${BASE}${safe}</span>`;
+    }
+  }
+
+  inp.addEventListener('input',updatePreview);
+  updatePreview();
+
+  vulnBtn.addEventListener('click',()=>{
+    mode='vuln';vulnBtn.classList.add('active');safeBtn.classList.remove('active');
+    badge.textContent='EXPLOITABLE';badge.className='mode-badge vuln';
+    updatePreview();out.innerHTML='<span class="out-dim">// output cleared</span>';
+  });
+  safeBtn.addEventListener('click',()=>{
+    mode='safe';safeBtn.classList.add('active');vulnBtn.classList.remove('active');
+    badge.textContent='PROTECTED';badge.className='mode-badge safe';
+    updatePreview();out.innerHTML='<span class="out-dim">// output cleared</span>';
+  });
+
+  document.getElementById('pt-run-btn').addEventListener('click',()=>{
+    const v=inp.value.trim();
+    let html='';
+    if(mode==='vuln'){
+      const resolved=resolvePath(v);
+      const isTraversal=!resolved.startsWith(BASE);
+      if(isTraversal){
+        const content=MOCK_FS[resolved]||MOCK_FS['/'+resolved.replace(/^\//,'')];
+        if(content){
+          html=`<span class="out-warn">⚠ PATH TRAVERSAL SUCCESSFUL</span>\n`;
+          html+=`<span class="out-err">→ Escaped web root! Reading: ${resolved}</span>\n\n`;
+          html+=`<span class="out-ok">=== FILE CONTENTS ===</span>\n${content}`;
+        }else{
+          html=`<span class="out-warn">⚠ TRAVERSAL ATTEMPTED — escaped web root</span>\n`;
+          html+=`<span class="out-err">→ Resolved path: ${resolved}</span>\n`;
+          html+=`<span class="out-dim">File not found in mock FS (try ../../etc/passwd)</span>`;
+        }
+      }else{
+        const content=MOCK_FS[resolved];
+        if(content){html=`<span class="out-ok">File served: ${resolved}</span>\n${content}`;}
+        else{html=`<span class="out-dim">File not found: ${resolved}</span>`;}
+      }
+    }else{
+      const safe=sanitize(v);
+      const full=BASE+safe;
+      if(!safe||v.includes('..')||v.includes('/')&&!v.match(/^[a-zA-Z0-9._-]+$/)){
+        html=`<span class="out-ok">✓ PATH TRAVERSAL BLOCKED</span>\n`;
+        html+=`<span class="out-dim">→ Sanitizer removed traversal sequences</span>\n`;
+        html+=`<span class="out-dim">→ Sanitized: "${safe}" → reading ${BASE}${safe}</span>\n\n`;
+        if(MOCK_FS[BASE+safe]){html+=MOCK_FS[BASE+safe];}
+        else{html+=`<span class="out-dim">File not found after sanitization.</span>`;}
+      }else{
+        const content=MOCK_FS[full]||MOCK_FS[BASE+safe];
+        if(content){html=`<span class="out-ok">File served safely: ${full}</span>\n${content}`;}
+        else{html=`<span class="out-dim">File not found: ${full}</span>`;}
+      }
+    }
+    out.innerHTML=html;
+  });
+})();
+
+// ====== FINDINGS TABLE ======
+(function(){
+  const findings=[
+    {vuln:'Prototype Pollution → RCE',sev:'crit',sevLabel:'CRITICAL',cvss:'9.1',cat:'Web App',status:'Remediated'},
+    {vuln:'SQL Injection (Login)',sev:'crit',sevLabel:'CRITICAL',cvss:'9.8',cat:'Web App',status:'Remediated'},
+    {vuln:'Stored XSS (Admin Panel)',sev:'high',sevLabel:'HIGH',cvss:'7.6',cat:'Web App',status:'Remediated'},
+    {vuln:'SSRF (Internal Metadata)',sev:'high',sevLabel:'HIGH',cvss:'8.1',cat:'API',status:'Mitigated'},
+    {vuln:'IDOR (User Records)',sev:'high',sevLabel:'HIGH',cvss:'7.5',cat:'API',status:'Mitigated'},
+    {vuln:'AitM MFA Bypass',sev:'crit',sevLabel:'CRITICAL',cvss:'9.0',cat:'Red Team',status:'Reported'},
+    {vuln:'Path Traversal (File Server)',sev:'high',sevLabel:'HIGH',cvss:'7.2',cat:'Web App',status:'Remediated'},
+    {vuln:'CSRF (Account Actions)',sev:'med',sevLabel:'MEDIUM',cvss:'5.4',cat:'Web App',status:'Remediated'},
+    {vuln:'Missing Security Headers',sev:'med',sevLabel:'MEDIUM',cvss:'4.3',cat:'Web App',status:'Remediated'},
+    {vuln:'Unencrypted Auth Transport',sev:'high',sevLabel:'HIGH',cvss:'7.4',cat:'Network',status:'Remediated'},
+    {vuln:'WordPress User Enumeration',sev:'med',sevLabel:'MEDIUM',cvss:'5.3',cat:'Network',status:'Mitigated'},
+    {vuln:'Outdated Library (CVE)',sev:'med',sevLabel:'MEDIUM',cvss:'5.9',cat:'Web App',status:'Remediated'},
+    {vuln:'Session Cookie No Expiry',sev:'med',sevLabel:'MEDIUM',cvss:'4.8',cat:'Web App',status:'Remediated'},
+    {vuln:'Kerberoasting (AD)',sev:'high',sevLabel:'HIGH',cvss:'8.0',cat:'Active Directory',status:'Mitigated'},
+    {vuln:'GMSA Abuse (Priv Esc)',sev:'crit',sevLabel:'CRITICAL',cvss:'8.8',cat:'Active Directory',status:'Reported'},
+  ];
+  let filter='all';
+  function render(){
+    const tbody=document.getElementById('findings-body');
+    const filtered=filter==='all'?findings:findings.filter(f=>f.sev===filter);
+    tbody.innerHTML=filtered.map(f=>`<tr>
+      <td>${f.vuln}</td>
+      <td><span class="sev ${f.sev}">${f.sevLabel}</span></td>
+      <td style="font-family:var(--mono);font-size:.78rem">${f.cvss}</td>
+      <td style="color:var(--muted);font-size:.8rem">${f.cat}</td>
+      <td style="font-family:var(--mono);font-size:.72rem;color:var(--accent)">${f.status}</td>
+    </tr>`).join('');
+  }
+  document.querySelectorAll('.filter-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');filter=btn.dataset.filter;render();
+    });
+  });
+  render();
+})();
+
+// ====== KILL CHAIN ======
+(function(){
+  const steps=[
+    {name:'OSINT & Reconnaissance',detail:`[*] Passive recon initiated...\n[+] Target: corp.example.com\n[+] Subdomains: 14 discovered\n[+] Emails harvested: 47 (via theHarvester)\n[+] LinkedIn employees: 312\n[+] Tech stack: Next.js, Node.js, Nginx\n[+] Shodan results: 3 open services`,status:'idle'},
+    {name:'External Attack Surface Mapping',detail:`[*] Running nmap -sV -sC --script vuln...\n[+] 80/tcp  open  http  nginx 1.20.1\n[+] 443/tcp open  ssl   nginx 1.20.1\n[+] 8443/tcp open  Splunk Web\n[!] Splunk version: 9.0.3 — vulnerable to CVE-2024-36991\n[+] API endpoint: /api/v2/ — no rate limiting detected`,status:'idle'},
+    {name:'Initial Access (Phishing)',detail:`[*] Crafting spear-phish targeting finance team...\n[+] Lure: "Q4 audit document" — cloned O365 login\n[+] Email sent to 12 targets\n[!] Click rate: 5/12 (41.7%)\n[!] Credential captures: 3\n[!] Admin account captured: j.smith@corp\n[*] MFA bypass via AiTM (Evilginx2) — session cookie stolen`,status:'idle'},
+    {name:'Exploitation',detail:`[*] CVE-2025-55182 PoC executing...\n[+] Payload: {"__proto__":{"then":"child_process"}}\n[+] RSC endpoint: /api/rsc/data\n[!] RCE achieved — whoami: www-data\n[*] Upgrading shell via msfvenom payload...\n[+] Meterpreter session 1 opened`,status:'idle'},
+    {name:'Post-Exploitation & Lateral Movement',detail:`[*] Enumerating local system...\n[+] OS: Ubuntu 22.04 (kernel 5.15)\n[+] Credentials in env: DB_PASS=Str0ngP@ss!\n[+] Internal host: 10.10.0.50 — MSSQL\n[*] Pivoting via socks proxy...\n[+] BloodHound ingest started\n[!] AS-REP roasting: 2 hashes captured\n[!] Hash cracked: svc_deploy:Winter2024!`,status:'idle'},
+    {name:'Domain Compromise',detail:`[*] DCSync attack via svc_deploy...\n[+] KRBTGT hash extracted\n[!] Golden Ticket forged — 10 year validity\n[!] Domain Admin: DA$ PWNED\n[+] Persistence: scheduled task + WMI subscription\n[*] Writing report...\n[+] Findings: 4 Critical, 6 High, 5 Medium`,status:'idle'},
+  ];
+
+  const container=document.getElementById('kc-steps');
+  function renderSteps(){
+    container.innerHTML=steps.map((s,i)=>`
+      <div class="pt-step ${s.status!=='idle'?s.status===true||s.status==='done'?'done':s.status:''}  " id="kc-step-${i}" data-i="${i}">
+        <div class="pt-step-header">
+          <span class="step-num">0${i+1}</span>
+          <span class="step-name">${s.name}</span>
+          <span class="step-status ${s.status==='idle'?'status-idle':s.status==='running'?'status-run':s.status==='done'?'status-ok':'status-idle'}" id="kc-status-${i}">${s.status==='idle'?'IDLE':s.status==='running'?'RUNNING...':s.status==='done'?'COMPLETE':'IDLE'}</span>
         </div>
+        <div class="step-detail" id="kc-detail-${i}" style="${s.status==='done'?'display:block':'display:none'}">${s.detail}</div>
+      </div>
+    `).join('');
+    // click to expand
+    steps.forEach((_,i)=>{
+      document.getElementById(`kc-step-${i}`).addEventListener('click',()=>runStep(i));
+    });
+  }
 
-        <section id="interactive-demos" class="animated-section">
-            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-emerald-400 tracking-wide">Interactive Security Demos</h2>
-            <div id="sql-learning-module">
-                <!-- SQL Learning Module will be injected here -->
-            </div>
-        </section>
+  async function runStep(i){
+    if(steps[i].status==='done')return;
+    steps[i].status='running';renderSteps();
+    await new Promise(r=>setTimeout(r,1200));
+    steps[i].status='done';
+    document.getElementById(`kc-step-${i}`).classList.add('done');
+    document.getElementById(`kc-status-${i}`).className='step-status status-ok';
+    document.getElementById(`kc-status-${i}`).textContent='COMPLETE';
+    document.getElementById(`kc-detail-${i}`).style.display='block';
+    document.getElementById(`kc-detail-${i}`).textContent=steps[i].detail;
+  }
 
-        <section id="insights" class="animated-section">
-             <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-emerald-400 tracking-wide">Industry Insights</h2>
-             <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-8 flex flex-col md:flex-row items-center gap-8">
-                <div class="md:w-1/2">
-                    <h3 class="text-2xl font-bold mb-4 text-white">Contextualizing the Threat</h3>
-                    <p class="text-slate-400">Understanding the broader threat landscape is crucial. Based on the Verizon 2021 DBIR, most breaches are driven by a few key patterns. My expertise directly addresses these top threats, focusing on mitigating social engineering, securing web applications, and preventing system intrusions.</p>
-                </div>
-                <div class="md:w-1/2 w-full">
-                    <h4 class="font-semibold text-lg mb-4 text-center text-white">Top Breach Patterns (Verizon DBIR 2021)</h4>
-                    <div class="chart-container bg-slate-900/30 p-4 rounded-lg border border-slate-700">
-                        <canvas id="dbirChart"></canvas>
-                    </div>
-                </div>
-            </div>
-        </section>
+  document.getElementById('kc-run-all').addEventListener('click',async()=>{
+    for(let i=0;i<steps.length;i++){
+      if(steps[i].status!=='done'){await runStep(i);await new Promise(r=>setTimeout(r,400));}
+    }
+  });
 
-        <section id="achievements" class="animated-section">
-             <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-emerald-400 tracking-wide">Achievements</h2>
-             <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-8 text-center">
-                <h3 class="text-2xl font-bold mb-2 text-white">Hack The Box</h3>
-                <p class="text-emerald-400 font-semibold text-lg mb-6">#1 Player in Sri Lanka User Rankings</p>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-slate-700">
-                    <div class="text-center pt-4 sm:pt-0 flex flex-col items-center">
-                        <p class="animated-counter text-4xl font-bold text-white" data-target="1">0</p>
-                        <p class="text-slate-500">Rank in Sri Lanka</p>
-                    </div>
-                    <div class="text-center pt-4 sm:pt-0 flex flex-col items-center">
-                        <p class="animated-counter text-4xl font-bold text-white" data-target="172">0</p>
-                        <p class="text-slate-500">Global Ranking</p>
-                    </div>
-                    <div class="text-center pt-4 sm:pt-0 flex flex-col items-center">
-                        <p class="animated-counter text-4xl font-bold text-white" data-target="366">0</p>
-                        <p class="text-slate-500">Team Ranking</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+  renderSteps();
+})();
 
-        <section id="ctf-write-ups" class="animated-section">
-             <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-emerald-400 tracking-wide">CTF Write-ups</h2>
-             <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-8">
-                <h3 class="text-2xl font-bold mb-2 text-white">HTB Machine: Haze</h3>
-                <p class="text-slate-400 mb-4">A complex Windows machine requiring a multi-step exploitation chain, from initial access via a web vulnerability to full system compromise through Active Directory abuse.</p>
-                <ol class="relative border-l border-slate-700 ml-4">                  
-                    <li class="mb-6 ml-6">            
-                        <span class="absolute flex items-center justify-center w-6 h-6 bg-slate-700 rounded-full -left-3 ring-8 ring-slate-900">1</span>
-                        <h4 class="font-semibold text-emerald-400">Initial Access</h4>
-                        <p class="text-sm text-slate-500">CVE-2024-36991 in Splunk</p>
-                        <p class="mt-1 text-slate-400">Exploited a Path Traversal vulnerability to read configuration files and extract an encrypted LDAP password.</p>
-                    </li>
-                    <li class="mb-6 ml-6">
-                        <span class="absolute flex items-center justify-center w-6 h-6 bg-slate-700 rounded-full -left-3 ring-8 ring-slate-900">2</span>
-                        <h4 class="font-semibold text-emerald-400">Lateral Movement</h4>
-                        <p class="text-sm text-slate-500">WinRM & GMSA Abuse</p>
-                        <p class="mt-1 text-slate-400">Decrypted credentials to gain WinRM access, then abused Group Managed Service Account permissions to gain control of another user.</p>
-                    </li>
-                    <li class="ml-6">
-                        <span class="absolute flex items-center justify-center w-6 h-6 bg-slate-700 rounded-full -left-3 ring-8 ring-slate-900">3</span>
-                        <h4 class="font-semibold text-emerald-400">Privilege Escalation</h4>
-                        <p class="text-sm text-slate-500">Splunk App Upload & PrintSpooler</p>
-                        <p class="mt-1 text-slate-400">Leveraged a malicious Splunk app upload for a reverse shell, then exploited the PrintSpooler service to achieve SYSTEM privileges.</p>
-                    </li>
-                </ol>
-            </div>
-        </section>
-
-        <section id="projects" class="animated-section">
-             <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-emerald-400 tracking-wide">Personal Projects</h2>
-            <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-8">
-                <h3 class="text-2xl font-bold mb-2 text-white">JAVELIN: Automated Penetration Testing Tool</h3>
-                <p class="text-slate-400 mb-4">An automated tool leveraging Deep Reinforcement Learning to identify and exploit system vulnerabilities, combining deep learning with traditional security tools to enhance efficiency.</p>
-                <div class="flex flex-wrap gap-2" id="project-tags">
-                    <!-- Project tags injected here -->
-                </div>
-            </div>
-        </section>
-
-        <section id="education" class="animated-section">
-             <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-emerald-400 tracking-wide">Education & Certifications</h2>
-            <div class="text-center">
-                <p class="text-xl text-white font-semibold">BSc (Hons) Computer Security (2:1)</p>
-                <p class="text-slate-400 mb-8">University of Plymouth, UK</p>
-                <div class="flex flex-wrap justify-center gap-3" id="certifications">
-                    <!-- Certifications injected here -->
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="bg-slate-900 border-t border-slate-800 mt-16">
-        <div class="container mx-auto px-6 py-8 text-center text-slate-400">
-            <p class="text-2xl font-bold text-white mb-2">Let's Connect</p>
-            <p class="mb-4">Feel free to reach out for collaborations or a friendly chat.</p>
-            <a href="mailto:ravindumahelrathnayaka@gmail.com" class="text-emerald-400 hover:underline transition text-lg">ravindumahelrathnayaka@gmail.com</a>
-            <p class="mt-8 text-sm text-slate-500">&copy; 2025 Ravindu Mahel Rathnayaka. All Rights Reserved.</p>
-        </div>
-    </footer>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            // --- DATA ---
-            const expertiseData = [
-                { title: "Penetration Testing", description: "Web Application, API, Infrastructure, Red Teaming, Social Engineering." },
-                { title: "Vulnerability Assessment", description: "Automated & Manual Scanning, Risk Prioritization, and Remediation guidance." },
-                { title: "Security Operations", description: "SIEM (QRadar, FortiSIEM, Wazuh), XDR/EDR, Incident Management." },
-                { title: "Security Tools", description: "Proficient with Burp Suite, Metasploit, Acunetix, Nmap, Cobalt Strike, and custom scripts." },
-                { title: "Frameworks & Standards", description: "Deep understanding of OWASP Top 10, MITRE ATT&CK, Unified Kill Chain, and CVSS scoring." },
-                { title: "Digital Forensics", description: "Skilled in evidence collection, analysis, and reporting for incident response." },
-            ];
-            
-            const caseStudiesHTML = `
-                <section id="case-study-globaltech" class="animated-section">
-                    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-emerald-400 tracking-wide">Case Study: Global Tech PenTest</h2>
-                    <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-6 md:p-8 grid md:grid-cols-2 gap-8 items-center">
-                        <div>
-                            <h3 class="text-2xl font-bold mb-4 text-white">Comprehensive Penetration Test</h3>
-                            <p class="text-slate-400 mb-4">Performed an in-depth penetration test of a web application and its associated APIs for a global leader in eye-tracking technology.</p>
-                            <h4 class="font-semibold text-lg mb-2 text-emerald-400">Key Findings:</h4>
-                            <ul class="list-disc list-inside text-slate-400 space-y-1 pl-2">
-                                <li>Exploited a Prototype Pollution vulnerability in a third-party library (Lodash).</li>
-                                <li>Identified a critical Command Injection flaw in the templating engine.</li>
-                                <li>Discovered persistent authentication cookies without expiration.</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-lg mb-4 text-center text-white">Vulnerabilities by Area</h4>
-                            <div class="chart-container bg-slate-900/30 p-4 rounded-lg border border-slate-700">
-                                <canvas id="globalTechChart"></canvas>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <section id="case-study-redteaming" class="animated-section">
-                    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-emerald-400 tracking-wide">Case Study: Red Teaming</h2>
-                    <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-6 md:p-8 grid md:grid-cols-2 gap-8 items-center">
-                        <div>
-                            <h3 class="text-2xl font-bold mb-4 text-white">Social Engineering & Initial Access</h3>
-                            <p class="text-slate-400 mb-4">Executed Phase 1 of a red team engagement simulating adversary TTPs to test the human firewall and technical controls.</p>
-                            <h4 class="font-semibold text-lg mb-2 text-emerald-400">Key Findings:</h4>
-                            <ul class="list-disc list-inside text-slate-400 space-y-1 pl-2">
-                                 <li>Successfully bypassed MFA using Adversary-in-the-Middle (AitM) techniques.</li>
-                                 <li>Compromised a user account and discovered insecure password management practices.</li>
-                                 <li>Identified exposed network services that increased the external attack surface.</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-lg mb-4 text-center text-white">Phishing Campaign Results</h4>
-                            <div class="chart-container bg-slate-900/30 p-4 rounded-lg border border-slate-700">
-                                <canvas id="redTeamingChart"></canvas>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <section id="case-study-ddos" class="animated-section">
-                    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-emerald-400 tracking-wide">Case Study: DDoS Simulation</h2>
-                    <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-6 md:p-8 grid md:grid-cols-2 gap-8 items-center">
-                        <div>
-                            <h3 class="text-2xl font-bold mb-4 text-white">DDoS Attack Simulation & Performance Analysis</h3>
-                            <p class="text-slate-400 mb-4">Conducted a DDoS attack simulation to evaluate server resilience, latency, and response reliability under high-volume traffic conditions.</p>
-                            <h4 class="font-semibold text-lg mb-2 text-emerald-400">Key Findings:</h4>
-                            <ul class="list-disc list-inside text-slate-400 space-y-1 pl-2">
-                                <li>Server showed instability with a 32.22% request failure rate.</li>
-                                <li>Significant latency spikes observed, indicating performance bottlenecks.</li>
-                                <li>Confirmed the necessity for rate limiting and resource management controls.</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-lg mb-4 text-center text-white">DDoS Attack Performance Over Time</h4>
-                            <div class="chart-container bg-slate-900/30 p-4 rounded-lg border border-slate-700">
-                                <canvas id="ddosChart"></canvas>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            `;
-            
-            const projectTags = ["TensorFlow", "Nmap", "Metasploit", "Automation", "Machine Learning"];
-            const certifications = ["Ethical Hacking Essentials", "Digital Forensics Essentials", "Network Defense Essentials", "Cisco IT Essentials", "Cybereason (CCTH, CCTA)"];
-
-            // --- DYNAMIC CONTENT INJECTION ---
-            const expertiseContainer = document.querySelector('#expertise .grid');
-            expertiseData.forEach(item => {
-                expertiseContainer.innerHTML += `
-                    <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-6">
-                        <h3 class="text-xl font-semibold mb-2 text-white">${item.title}</h3>
-                        <p class="text-slate-400">${item.description}</p>
-                    </div>`;
-            });
-
-            document.getElementById('case-studies').innerHTML += caseStudiesHTML;
-
-            const projectTagsContainer = document.getElementById('project-tags');
-            projectTags.forEach(tag => {
-                projectTagsContainer.innerHTML += `<span class="bg-slate-700 text-emerald-300 text-sm font-medium px-3 py-1 rounded-full">${tag}</span>`;
-            });
-            
-            const certsContainer = document.getElementById('certifications');
-            certifications.forEach(cert => {
-                certsContainer.innerHTML += `<span class="bg-slate-800 border border-slate-700 text-slate-300 text-base font-medium px-4 py-2 rounded-lg">${cert}</span>`;
-            });
-            certsContainer.innerHTML += `<span class="bg-emerald-900 border border-emerald-700 text-emerald-300 text-base font-medium px-4 py-2 rounded-lg">OSCP (In Progress)</span>`;
-
-            // --- SQL LEARNING MODULE ---
-            const sqlModuleContainer = document.getElementById('sql-learning-module');
-            const sqlDataset = [
-                { id: 1, username: "admin", role: "administrator" },
-                { id: 2, username: "alice", role: "user" },
-                { id: 3, username: "bob", role: "user" },
-            ];
-            const lessonsData = [
-                { "id": 1, "title": "What is SQL Injection?", "content": "SQL Injection occurs when untrusted input is inserted directly into a query. This allows attackers to manipulate queries and access unauthorized data." },
-                { "id": 2, "title": "How to Prevent SQL Injection", "content": "Always use parameterized queries, input validation, and ORM frameworks. Never concatenate user input directly into SQL statements." }
-            ];
-            const quizzesData = [
-                { "id": 1, "question": "Which query is safe?", "options": ["SELECT * FROM users WHERE username = 'input'", "SELECT * FROM users WHERE username = ?"], "answer": "SELECT * FROM users WHERE username = ?" }
-            ];
-            const bestPracticesData = [
-                { "id": 1, "title": "Use Parameterized Queries", "description": "Never concatenate user input directly; always use prepared statements." },
-                { "id": 2, "title": "Validate User Input", "description": "Check input length, type, and format before querying the database." },
-                { "id": 3, "title": "Limit Database Privileges", "description": "Only give the application the minimum permissions needed for its queries." }
-            ];
-            const codeExamplesData = [
-                { "id": 1, "language": "Python/Flask", "description": "Safe query example", "code": "cur.execute('SELECT * FROM users WHERE username = ?', (username,))" },
-                { "id": 2, "language": "Node/Postgres", "description": "Safe query example", "code": "client.query('SELECT * FROM users WHERE username = $1', [username])" },
-                { "id": 3, "language": "Java/Spring", "description": "Safe query example", "code": "jdbcTemplate.query('SELECT * FROM users WHERE username = ?', new Object[]{username}, new UserMapper())" }
-            ];
-
-            let sqlMode = 'vulnerable';
-            let quizAnswers = {};
-            let activeSqlTab = 'simulator';
-
-            function renderSQLModule() {
-                const tabs = [
-                    { id: 'simulator', label: 'Simulator' }, { id: 'lessons', label: 'Lessons' },
-                    { id: 'quizzes', label: 'Quizzes' }, { id: 'bestPractices', label: 'OWASP Best Practices' },
-                    { id: 'examples', label: 'Code Examples' }
-                ];
-
-                const renderTabContent = () => {
-                    switch (activeSqlTab) {
-                        case 'simulator': return `
-                            <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-6 md:p-8">
-                                <h3 class="text-2xl font-bold mb-2 text-white">SQL Injection Simulator</h3>
-                                <p class="text-slate-400 mb-6">A safe, client-side demo showing how parameterized queries prevent SQL injection.</p>
-                                <div class="mb-6">
-                                    <h4 class="text-lg font-semibold mb-2 text-slate-300">Mock Database Contents</h4>
-                                    <pre class="bg-slate-900 p-3 rounded-md text-sm text-slate-400 font-mono overflow-x-auto"><code>${JSON.stringify(sqlDataset, null, 2)}</code></pre>
-                                </div>
-                                <div class="mb-4">
-                                    <label for="sql-input" class="block text-sm font-medium text-slate-300 mb-2">Enter username:</label>
-                                    <input id="sql-input" type="text" class="w-full bg-slate-900 border border-slate-600 p-2 rounded-md text-slate-200" placeholder="e.g., admin OR try: ' or '1'='1">
-                                </div>
-                                <div class="flex flex-wrap gap-2 mb-4">
-                                    <button id="sql-vulnerable-btn" class="px-4 py-2 rounded-md text-sm font-semibold ${sqlMode === 'vulnerable' ? 'bg-red-500 text-white' : 'bg-slate-700 hover:bg-slate-600'}">Vulnerable Mode</button>
-                                    <button id="sql-safe-btn" class="px-4 py-2 rounded-md text-sm font-semibold ${sqlMode === 'safe' ? 'bg-emerald-500 text-white' : 'bg-slate-700 hover:bg-slate-600'}">Safe Mode</button>
-                                </div>
-                                <div class="mb-4">
-                                    <p class="text-sm text-slate-400 mb-1">Simulated Query:</p>
-                                    <code id="sql-query-display" class="block bg-slate-900 p-3 rounded-md text-sm text-emerald-300 font-mono break-words">SELECT * FROM users WHERE username = ''</code>
-                                </div>
-                                <button id="sql-run-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-md w-full sm:w-auto">Run Query</button>
-                                <div id="sql-result" class="mt-4"></div>
-                            </div>`;
-                        case 'lessons': return lessonsData.map(l => `
-                            <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-6 mb-4">
-                                <h3 class="text-xl font-bold text-white mb-2">${l.title}</h3>
-                                <p class="text-slate-300">${l.content}</p>
-                            </div>`).join('');
-                        case 'quizzes': return `
-                            <div class="space-y-6">
-                                ${quizzesData.map(q => `
-                                <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-6">
-                                    <h4 class="text-lg font-semibold text-emerald-400 mb-4">${q.question}</h4>
-                                    <div class="space-y-2">
-                                        ${q.options.map(opt => `
-                                        <label class="flex items-center gap-3 cursor-pointer p-2 rounded-md hover:bg-slate-700/50">
-                                            <input type="radio" name="quiz-${q.id}" value="${opt}" class="form-radio bg-slate-700 border-slate-500 text-emerald-500 focus:ring-emerald-500" ${quizAnswers[q.id] === opt ? 'checked' : ''}>
-                                            <span class="text-slate-300">${opt}</span>
-                                        </label>`).join('')}
-                                    </div>
-                                </div>`).join('')}
-                                <div id="quiz-score" class="mt-4 text-center"></div>
-                            </div>`;
-                        case 'bestPractices': return bestPracticesData.map(bp => `
-                            <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-6 mb-4">
-                                <h4 class="font-semibold text-white text-lg">${bp.title}</h4>
-                                <p class="text-slate-300 mt-1">${bp.description}</p>
-                            </div>`).join('');
-                        case 'examples': return codeExamplesData.map(ex => `
-                            <div class="bg-slate-800/50 border border-slate-700 rounded-lg p-6 mb-4">
-                                <h4 class="font-semibold text-white mb-2">${ex.language}: ${ex.description}</h4>
-                                <pre class="bg-slate-900 p-3 rounded-md overflow-x-auto text-sm text-emerald-300 font-mono"><code>${ex.code}</code></pre>
-                            </div>`).join('');
-                        default: return '';
-                    }
-                };
-
-                sqlModuleContainer.innerHTML = `
-                    <div class="flex gap-2 mb-6 flex-wrap border-b border-slate-700">
-                        ${tabs.map(tab => `<button data-tab="${tab.id}" class="sql-tab px-4 py-2 font-semibold rounded-t-md text-sm ${tab.id === activeSqlTab ? 'active' : ''}">${tab.label}</button>`).join('')}
-                    </div>
-                    <div id="sql-tab-content">${renderTabContent()}</div>
-                `;
-
-                document.querySelectorAll('.sql-tab').forEach(button => {
-                    button.addEventListener('click', (e) => {
-                        activeSqlTab = e.target.dataset.tab;
-                        renderSQLModule();
-                    });
-                });
-                
-                if (activeSqlTab === 'simulator') attachSimulatorListeners();
-                if (activeSqlTab === 'quizzes') attachQuizListeners();
-            }
-
-            function attachSimulatorListeners() {
-                const inputEl = document.getElementById('sql-input');
-                const queryDisplay = document.getElementById('sql-query-display');
-                
-                function updateQueryDisplay() {
-                    queryDisplay.textContent = sqlMode === 'vulnerable' 
-                        ? `SELECT * FROM users WHERE username = '${inputEl.value}'`
-                        : `SELECT * FROM users WHERE username = ?; (parameter: "${inputEl.value}")`;
-                }
-                
-                inputEl.addEventListener('input', updateQueryDisplay);
-                updateQueryDisplay(); // Initial display
-
-                document.getElementById('sql-vulnerable-btn').addEventListener('click', () => {
-                    sqlMode = 'vulnerable';
-                    renderSQLModule();
-                });
-                
-                document.getElementById('sql-safe-btn').addEventListener('click', () => {
-                    sqlMode = 'safe';
-                    renderSQLModule();
-                });
-
-                document.getElementById('sql-run-btn').addEventListener('click', () => {
-                    let resultData;
-                    const inputValue = inputEl.value;
-                    if (sqlMode === "vulnerable") {
-                        if (inputValue.toLowerCase().includes("' or '1'='1")) {
-                            resultData = { success: true, message: "✅ Injection successful! All user records returned:", data: sqlDataset };
-                        } else {
-                            const match = sqlDataset.find(u => u.username === inputValue);
-                            resultData = match ? { success: true, message: "User found:", data: [match] } : { success: false, message: "❌ No results found." };
-                        }
-                    } else {
-                        if (inputValue.toLowerCase().includes("' or '1'='1")) {
-                            resultData = { success: false, message: "❌ Injection failed. Input treated as literal string." };
-                        } else {
-                            const match = sqlDataset.find(u => u.username === inputValue);
-                            resultData = match ? { success: true, message: "User found:", data: [match] } : { success: false, message: "❌ No results found." };
-                        }
-                    }
-                    const resultContainer = document.getElementById('sql-result');
-                    resultContainer.className = `mt-4 p-4 rounded-md text-sm border ${resultData.success ? 'bg-emerald-900/50 border-emerald-700 text-emerald-200' : 'bg-red-900/50 border-red-700 text-red-200'}`;
-                    resultContainer.innerHTML = `<p class="font-semibold mb-2">${resultData.message}</p>${resultData.data ? `<pre class="bg-slate-900 p-2 rounded-md overflow-x-auto"><code>${JSON.stringify(resultData.data, null, 2)}</code></pre>` : ''}`;
-                });
-            }
-            
-            function attachQuizListeners() {
-                document.querySelectorAll('input[type="radio"][name^="quiz-"]').forEach(radio => {
-                    radio.addEventListener('change', (e) => {
-                        const [_, quizId] = e.target.name.split('-');
-                        quizAnswers[quizId] = e.target.value;
-                        if (Object.keys(quizAnswers).length === quizzesData.length) {
-                            const score = quizzesData.reduce((acc, q) => acc + (quizAnswers[q.id] === q.answer ? 1 : 0), 0);
-                            document.getElementById('quiz-score').innerHTML = `<p class="text-lg font-semibold text-emerald-400">Your Score: ${score} / ${quizzesData.length}</p>`;
-                        }
-                    });
-                });
-            }
-            
-            renderSQLModule();
-
-            // --- ANIMATIONS ---
-            const animatedElements = document.querySelectorAll('.animated-section, .animated-counter, .chart-container');
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        if (entry.target.classList.contains('animated-section')) {
-                            entry.target.classList.add('is-visible');
-                        }
-                        if (entry.target.classList.contains('animated-counter')) {
-                            animateCounter(entry.target);
-                        }
-                        if (entry.target.classList.contains('chart-container')) {
-                           const canvas = entry.target.querySelector('canvas');
-                           if(canvas && !canvas.chart) createChart(canvas.id);
-                        }
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
-
-            animatedElements.forEach(el => observer.observe(el));
-
-            function animateCounter(element) {
-                let start = 0;
-                const end = parseInt(element.dataset.target, 10);
-                if (start === end || isNaN(end)) {
-                    element.textContent = end.toLocaleString();
-                    return;
-                };
-                const duration = 2000;
-                const range = end - start;
-                let current = start;
-                const increment = end > start ? 1 : -1;
-                const stepTime = Math.abs(Math.floor(duration / range));
-
-                const timer = setInterval(() => {
-                    current += increment;
-                     if(current >= end) {
-                         current = end;
-                         element.textContent = current.toLocaleString();
-                         clearInterval(timer);
-                     } else {
-                         element.textContent = current.toLocaleString();
-                     }
-                }, stepTime > 0 ? stepTime : 1);
-            }
-
-            // --- CHARTS ---
-            const animationConfig = { duration: 1200, easing: 'easeInOutQuart', delay: 200 };
-            const chartConfigs = {
-                fintechChart: { type: 'doughnut', data: { labels: ['CSRF', 'Missing Headers', 'Outdated Libraries', 'Cookie Issues', 'HSTS Misconfig'], datasets: [{ data: [1, 1, 1, 1, 1], backgroundColor: ['#34d399', '#6ee7b7', '#a7f3d0', '#10b981', '#059669'], borderColor: '#1e293b', borderWidth: 3 }] }, options: { animation: animationConfig, responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } } } },
-                globalTechChart: { type: 'bar', data: { labels: ['Web Application', 'API'], datasets: [{ label: 'High Severity', data: [3, 2], backgroundColor: '#34d399' }, { label: 'Medium Severity', data: [5, 2], backgroundColor: '#10b981' }] }, options: { animation: animationConfig, responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { color: '#94a3b8', stepSize: 1 }, grid: { color: '#334155' } }, x: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } } }, plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } } } },
-                redTeamingChart: { type: 'bar', data: { labels: ['Campaign #1', 'Campaign #3', 'Campaign #4'], datasets: [{ label: 'Clicks', data: [23, 12, 1], backgroundColor: '#34d399' }, { label: 'Submissions/Compromises', data: [18, 0, 1], backgroundColor: '#10b981' }] }, options: { animation: animationConfig, indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: { x: { beginAtZero: true, ticks: { stepSize: 5, color: '#94a3b8' }, grid: { color: '#334155' } }, y: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } } }, plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } } } },
-                ddosChart: { type: 'line', data: { labels: ['0s', '10s', '20s', '30s', '40s', '50s'], datasets: [{ label: 'Server Latency (ms)', data: [6500, 16000, 28000, 36000, 48000, 25000], borderColor: '#34d399', backgroundColor: 'rgba(52, 211, 153, 0.2)', fill: true, tension: 0.4 }] }, options: { animation: animationConfig, responsive: true, maintainAspectRatio: false, scales: { y: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } }, x: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } } }, plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } } } },
-                dbirChart: { type: 'bar', data: { labels: ['Social Eng.', 'Web App Attacks', 'System Intrusion', 'Misc. Errors'], datasets: [{ label: '% of Breaches', data: [36, 28, 20, 17], backgroundColor: ['#34d399', '#10b981', '#059669', '#047857'] }] }, options: { animation: animationConfig, responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { color: '#94a3b8', callback: (v) => v + '%' } }, x: { ticks: { color: '#94a3b8' } } } } }
-            };
-
-            function createChart(canvasId) {
-                const canvas = document.getElementById(canvasId);
-                if (canvas && chartConfigs[canvasId] && !canvas.chart) {
-                    canvas.chart = new Chart(canvas.getContext('2d'), chartConfigs[canvasId]);
-                }
-            }
-        });
-    </script>
+// ====== NAV HIGHLIGHT ======
+const navLinks=document.querySelectorAll('.nav-links a');
+const sections=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-200)cur=s.id});
+  navLinks.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+cur?'var(--accent)':'var(--muted)'});
+});
+</script>
 </body>
 </html>
